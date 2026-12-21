@@ -22,7 +22,7 @@ namespace DeadWater.Application
 
         protected override void Configure(IContainerBuilder builder)
         {
-            builder.Register<EventBus>(Lifetime.Singleton).As<IEventBus>();
+            builder.Register<EventManager>(Lifetime.Singleton).As<IEventManager>();
         }
     }
 }

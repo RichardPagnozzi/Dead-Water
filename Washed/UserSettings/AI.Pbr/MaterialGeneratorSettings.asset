@@ -18,13 +18,13 @@ MonoBehaviour:
         serializedData:
         - key: 0
           value:
-            rid: 7192635013119869429
+            rid: 7192635013119869480
         - key: 1
           value:
-            rid: 7192635013119869430
+            rid: 7192635013119869481
         - key: 2
           value:
-            rid: 7192635013119869431
+            rid: 7192635013119869482
       lastMaterialMappings:
         serializedData: []
       previewSettings:
@@ -32,15 +32,15 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 7192635013119869429
+    - rid: 7192635013119869480
       type: {class: ModelSelection, ns: Unity.AI.Pbr.Services.Stores.States, asm: Unity.AI.Pbr}
       data:
         modelID: 
-    - rid: 7192635013119869430
+    - rid: 7192635013119869481
       type: {class: ModelSelection, ns: Unity.AI.Pbr.Services.Stores.States, asm: Unity.AI.Pbr}
       data:
         modelID: 
-    - rid: 7192635013119869431
+    - rid: 7192635013119869482
       type: {class: ModelSelection, ns: Unity.AI.Pbr.Services.Stores.States, asm: Unity.AI.Pbr}
       data:
         modelID: 

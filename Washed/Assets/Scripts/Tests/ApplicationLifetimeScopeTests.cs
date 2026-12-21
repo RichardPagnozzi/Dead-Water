@@ -21,11 +21,11 @@ namespace DeadWater.Tests
             Assert.That(root.gameObject.scene, Is.Not.EqualTo(SceneManager.GetActiveScene()));
 
             var child = root.CreateChild();
-            var events = root.Container.Resolve<IEventBus>();
-            Assert.That(child.Container.Resolve<IEventBus>(), Is.SameAs(events));
+            var events = root.Container.Resolve<IEventManager>();
+            Assert.That(child.Container.Resolve<IEventManager>(), Is.SameAs(events));
             Assert.That(child.Container.Resolve<ApplicationLifetimeScope>(), Is.SameAs(root));
             child.Dispose();
-            Assert.DoesNotThrow(() => events.Publish(42));
+            Assert.DoesNotThrow(() => events.Invoke(42));
 
             var scene = SceneManager.CreateScene("BootstrapTest");
             yield return SceneManager.UnloadSceneAsync(scene);
