@@ -1,6 +1,7 @@
 using System.Collections;
 using DeadWater.Application;
 using DeadWater.Core.Events;
+using DeadWater.Gameplay.Data;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,11 +17,12 @@ namespace DeadWater.Tests
         {
             yield return new EnterPlayMode();
 
-            var root = GetOnlyRoot();
+            var root = GetSingleApplicationRoot();
             Assert.That(root.Container, Is.Not.Null);
             Assert.That(root.gameObject.scene, Is.Not.EqualTo(SceneManager.GetActiveScene()));
 
             var child = root.CreateChild();
+            Assert.AreSame(root.Container.Resolve<IGameDatabase>(), child.Container.Resolve<IGameDatabase>());
             var events = root.Container.Resolve<IEventManager>();
             Assert.That(child.Container.Resolve<IEventManager>(), Is.SameAs(events));
             Assert.That(child.Container.Resolve<ApplicationLifetimeScope>(), Is.SameAs(root));
@@ -29,12 +31,12 @@ namespace DeadWater.Tests
 
             var scene = SceneManager.CreateScene("BootstrapTest");
             yield return SceneManager.UnloadSceneAsync(scene);
-            Assert.That(GetOnlyRoot(), Is.SameAs(root));
+            Assert.That(GetSingleApplicationRoot(), Is.SameAs(root));
             Assert.That(root.Container.Resolve<ApplicationLifetimeScope>(), Is.SameAs(root));
             yield return new ExitPlayMode();
         }
 
-        private static ApplicationLifetimeScope GetOnlyRoot()
+        private static ApplicationLifetimeScope GetSingleApplicationRoot()
         {
             var roots = Object.FindObjectsByType<ApplicationLifetimeScope>();
             Assert.That(roots, Has.Length.EqualTo(1));

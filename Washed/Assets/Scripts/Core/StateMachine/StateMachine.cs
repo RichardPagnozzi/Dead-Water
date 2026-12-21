@@ -15,21 +15,21 @@ namespace DeadWater.Core.StateMachine
 
         public void Update(float deltaTime)
         {
-            EnsureReady();
+            EnsureStateMachineReady();
             Current?.Update(deltaTime);
         }
 
         /// <summary>Reusing the current instance is a no-op. Failed transitions leave the machine idle.</summary>
         public void ChangeState(TState next)
         {
-            EnsureReady();
+            EnsureStateMachineReady();
             if (next == null) throw new ArgumentNullException(nameof(next));
             if (ReferenceEquals(Current, next)) return;
 
             _transitioning = true;
             try
             {
-                ExitCurrent();
+                ExitCurrentState();
                 next.Enter();
                 Current = next;
             }
@@ -42,19 +42,19 @@ namespace DeadWater.Core.StateMachine
         public void Dispose()
         {
             if (_disposed) return;
-            EnsureReady();
+            EnsureStateMachineReady();
             _disposed = true;
-            ExitCurrent();
+            ExitCurrentState();
         }
 
-        private void ExitCurrent()
+        private void ExitCurrentState()
         {
             var previous = Current;
             Current = null;
             previous?.Exit();
         }
 
-        private void EnsureReady()
+        private void EnsureStateMachineReady()
         {
             if (_disposed) throw new ObjectDisposedException(nameof(StateMachine<TState>));
             if (_transitioning)
