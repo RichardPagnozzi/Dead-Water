@@ -1,4 +1,6 @@
+using DeadWater.Core.Events;
 using UnityEngine;
+using VContainer;
 using VContainer.Unity;
 
 namespace DeadWater.Application
@@ -18,5 +20,9 @@ namespace DeadWater.Application
             base.Awake();
         }
 
+        protected override void Configure(IContainerBuilder builder)
+        {
+            builder.Register<EventBus>(Lifetime.Singleton).As<IEventBus>();
+        }
     }
 }
