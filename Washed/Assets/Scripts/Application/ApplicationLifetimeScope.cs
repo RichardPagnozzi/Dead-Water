@@ -1,4 +1,5 @@
 using DeadWater.Application.Persistence;
+using DeadWater.Application.Scenes;
 using DeadWater.Core.Events;
 using DeadWater.Gameplay.Data;
 using UnityEngine;
@@ -30,6 +31,8 @@ namespace DeadWater.Application
         protected override void Configure(IContainerBuilder builder)
         {
             builder.Register<EventManager>(Lifetime.Singleton).As<IEventManager>();
+            builder.Register<UnitySceneLoader>(Lifetime.Singleton).As<ISceneLoader>();
+            builder.Register<SceneService>(Lifetime.Singleton).As<ISceneService>();
             builder.RegisterInstance<ISaveService>(new SaveService(SaveDirectory));
 
             var database = GameDatabase.LoadGameDatabase();
