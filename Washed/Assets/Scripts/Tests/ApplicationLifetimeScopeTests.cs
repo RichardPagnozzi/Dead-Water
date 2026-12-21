@@ -1,5 +1,6 @@
 using System.Collections;
 using DeadWater.Application;
+using DeadWater.Application.Persistence;
 using DeadWater.Core.Events;
 using DeadWater.Gameplay.Data;
 using NUnit.Framework;
@@ -23,6 +24,7 @@ namespace DeadWater.Tests
             Assert.That(root.gameObject.scene, Is.Not.EqualTo(SceneManager.GetActiveScene()));
 
             var child = root.CreateChild();
+            Assert.AreSame(root.Container.Resolve<ISaveService>(), child.Container.Resolve<ISaveService>());
             var database = root.Container.Resolve<IGameDatabase>();
             Assert.That(child.Container.Resolve<IGameDatabase>(), Is.SameAs(database));
             var events = root.Container.Resolve<IEventManager>();

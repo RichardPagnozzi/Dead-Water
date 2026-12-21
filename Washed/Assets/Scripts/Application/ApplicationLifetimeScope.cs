@@ -1,3 +1,4 @@
+using DeadWater.Application.Persistence;
 using DeadWater.Core.Events;
 using DeadWater.Gameplay.Data;
 using UnityEngine;
@@ -23,10 +24,12 @@ namespace DeadWater.Application
             base.Awake();
         }
 
-        // Share one event manager and definition index across all child scopes.
+        // Share application services across all child scopes.
         protected override void Configure(IContainerBuilder builder)
         {
             builder.Register<EventManager>(Lifetime.Singleton).As<IEventManager>();
+            var saveDirectory = System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "Saves");
+            builder.RegisterInstance<ISaveService>(new SaveService(saveDirectory));
 
             var database = GameDatabase.LoadGameDatabase();
             builder.RegisterInstance<IGameDatabase>(database.CreateDefinitionIndex());
