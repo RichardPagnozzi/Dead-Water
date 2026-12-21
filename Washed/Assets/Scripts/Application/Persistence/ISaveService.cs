@@ -4,6 +4,7 @@ namespace DeadWater.Application.Persistence
     {
         PlayerProfile CurrentProfile { get; }
         GameSettings CurrentSettings { get; }
+        event System.Action<GameSettings> SettingsChanged;
 
         // Check for a primary save or a recoverable backup.
         bool ProfileExists();

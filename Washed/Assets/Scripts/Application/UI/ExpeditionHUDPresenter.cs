@@ -6,6 +6,7 @@ namespace DeadWater.Application.UI
     public sealed class ExpeditionHUDPresenter : ScreenPresenter<ExpeditionHUDView>
     {
         private readonly SceneCoordinator _coordinator;
+        public override bool BlocksGameplayInput => false;
 
         // Connect the expedition HUD to the return prompt.
         public ExpeditionHUDPresenter(ExpeditionHUDView view, IUIService navigation, SceneCoordinator coordinator)

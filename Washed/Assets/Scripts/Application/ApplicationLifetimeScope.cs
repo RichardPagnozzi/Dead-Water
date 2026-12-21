@@ -1,3 +1,4 @@
+using DeadWater.Application.Audio;
 using DeadWater.Application.Persistence;
 using DeadWater.Application.Scenes;
 using DeadWater.Application.UI;
@@ -36,6 +37,7 @@ namespace DeadWater.Application
             builder.Register<UnitySceneLoader>(Lifetime.Singleton).As<ISceneLoader>();
             builder.Register<SceneService>(Lifetime.Singleton).As<ISceneService>();
             builder.RegisterInstance<ISaveService>(new SaveService(SaveDirectory));
+            builder.Register<AudioService>(Lifetime.Singleton).WithParameter(gameObject);
 
             var database = GameDatabase.LoadGameDatabase();
             builder.RegisterInstance<IGameDatabase>(database.CreateDefinitionIndex());

@@ -11,6 +11,8 @@ namespace DeadWater.Presentation.UI
         private bool _disposed;
 
         public bool HasModal => _modal != null;
+        public bool BlocksGameplayInput => HasModal || (_history.Count > 0 && _history.Peek().BlocksGameplayInput);
+        public event Action NavigationChanged;
 
         // Preserve the previous presenter so back navigation restores its view state.
         public bool OpenScreen<T>(Func<T> createPresenter) where T : class, IScreenPresenter
@@ -29,6 +31,7 @@ namespace DeadWater.Presentation.UI
 
             _history.Push(next);
             next.SetScreenState(true, true);
+            NavigationChanged?.Invoke();
             return true;
         }
 
@@ -44,6 +47,7 @@ namespace DeadWater.Presentation.UI
             _modal = createPresenter() ?? throw new InvalidOperationException("Missing dialog presenter.");
             _history.Peek().SetScreenState(true, false);
             _modal.SetScreenState(true, true);
+            NavigationChanged?.Invoke();
             return true;
         }
 
@@ -66,6 +70,7 @@ namespace DeadWater.Presentation.UI
             }
 
             _history.Peek().SetScreenState(true, true);
+            NavigationChanged?.Invoke();
             return true;
         }
 
@@ -78,6 +83,7 @@ namespace DeadWater.Presentation.UI
             }
 
             _disposed = true;
+            NavigationChanged = null;
             _modal?.Dispose();
             _modal = null;
             while (_history.Count > 0)

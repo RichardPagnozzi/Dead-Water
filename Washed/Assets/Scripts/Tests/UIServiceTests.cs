@@ -8,6 +8,7 @@ namespace DeadWater.Tests
     {
         private class TestScreen : IScreenPresenter
         {
+            public bool BlocksGameplayInput { get; set; } = true;
             public bool Visible { get; private set; }
             public bool Interactive { get; private set; }
             public int DisposalCount { get; private set; }
@@ -25,6 +26,22 @@ namespace DeadWater.Tests
 
         private sealed class HomeScreen : TestScreen { }
         private sealed class LogScreen : TestScreen { }
+
+        // Verify that menus and modals block gameplay until the HUD regains control.
+        [Test]
+        public void NavigationUpdatesGameplayInputOwnership()
+        {
+            using var navigation = new UIService();
+            var changes = new System.Collections.Generic.List<bool>();
+            navigation.NavigationChanged += () => changes.Add(navigation.BlocksGameplayInput);
+            Assert.IsFalse(navigation.BlocksGameplayInput);
+            navigation.OpenScreen(() => new HomeScreen { BlocksGameplayInput = false });
+            navigation.OpenScreen(() => new LogScreen());
+            navigation.GoBack();
+            navigation.OpenModal(() => new TestScreen());
+            navigation.GoBack();
+            CollectionAssert.AreEqual(new[] { false, true, false, true, false }, changes);
+        }
 
         // Verify that back navigation restores the original presenter instance.
         [Test]

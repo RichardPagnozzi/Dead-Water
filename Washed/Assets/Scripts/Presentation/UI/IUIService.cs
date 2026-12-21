@@ -5,6 +5,8 @@ namespace DeadWater.Presentation.UI
     public interface IUIService
     {
         bool HasModal { get; }
+        bool BlocksGameplayInput { get; }
+        event Action NavigationChanged;
 
         // Create a screen only if it is absent from the current navigation history.
         bool OpenScreen<T>(Func<T> createPresenter) where T : class, IScreenPresenter;

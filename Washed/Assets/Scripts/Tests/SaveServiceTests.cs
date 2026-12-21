@@ -81,6 +81,28 @@ namespace DeadWater.Tests
             Assert.AreEqual(0.35f, new SaveService(_directory).CurrentSettings.MusicVolume);
         }
 
+        // Notify audio only after settings pass validation and reach disk.
+        [Test]
+        public void SettingsListenersReceiveSuccessfulChangesOnly()
+        {
+            int notifications = 0;
+            float volume = 0f;
+            _saves.SettingsChanged += settings =>
+            {
+                notifications++;
+                volume = settings.MusicVolume;
+            };
+
+            _saves.SaveSettings(new GameSettings { MusicVolume = 0.3f });
+            Assert.AreEqual(1, notifications);
+            Assert.AreEqual(0.3f, volume);
+            Assert.Throws<InvalidDataException>(() => _saves.SaveSettings(new GameSettings { MusicVolume = 2f }));
+            Assert.AreEqual(1, notifications);
+            _saves.LoadSettings();
+            Assert.AreEqual(2, notifications);
+            Assert.AreEqual(0.3f, volume);
+        }
+
         // Confirm that readable JSON can be edited manually during development.
         [Test]
         public void ManualJsonEditsAreLoaded()

@@ -14,6 +14,7 @@ namespace DeadWater.Application.Persistence
 
         public PlayerProfile CurrentProfile { get; private set; }
         public GameSettings CurrentSettings => _currentSettings ?? LoadSettings();
+        public event Action<GameSettings> SettingsChanged;
 
         // Resolve storage paths without creating files during application startup.
         public SaveService(string directory)
@@ -71,6 +72,7 @@ namespace DeadWater.Application.Persistence
         public GameSettings LoadSettings()
         {
             _currentSettings = _settings.Exists ? _settings.LoadSave() : new GameSettings();
+            SettingsChanged?.Invoke(_currentSettings);
             return _currentSettings;
         }
 
@@ -79,6 +81,7 @@ namespace DeadWater.Application.Persistence
         {
             _settings.WriteSave(settings);
             _currentSettings = settings;
+            SettingsChanged?.Invoke(_currentSettings);
         }
     }
 }

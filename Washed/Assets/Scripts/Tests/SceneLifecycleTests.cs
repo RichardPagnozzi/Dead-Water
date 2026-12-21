@@ -1,8 +1,14 @@
 using System.Collections;
 using DeadWater.Application;
+using DeadWater.Application.Audio;
+using DeadWater.Application.Input;
+using DeadWater.Application.Persistence;
 using DeadWater.Application.Scenes;
+using DeadWater.Application.UI;
+using DeadWater.Presentation.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using VContainer;
@@ -26,6 +32,11 @@ namespace DeadWater.Tests
                 var previous = Object.FindAnyObjectByType<SceneScope>();
                 bool changesScene = scenes.CurrentScene != destination;
                 var transition = scenes.LoadSceneAsync(destination);
+                if (!transition.IsCompleted)
+                {
+                    Assert.IsFalse(InputSystem.actions.FindActionMap("Player", true).enabled);
+                }
+
                 double deadline = Time.realtimeSinceStartupAsDouble + 30;
                 while (!transition.IsCompleted)
                 {
@@ -40,6 +51,8 @@ namespace DeadWater.Tests
                 Assert.AreEqual(1, scopes.Length);
                 Assert.AreSame(root, scopes[0].Parent);
                 Assert.AreSame(scenes, scopes[0].Container.Resolve<ISceneService>());
+                VerifySceneInput(scopes[0], destination);
+                Assert.AreSame(root.Container.Resolve<AudioService>(), scopes[0].Container.Resolve<AudioService>());
                 string layout = destination == SceneId.Expedition ? "ExpeditionHUD" : destination.ToString();
                 var ui = document.rootVisualElement;
                 Assert.IsNotNull(ui.Q<TemplateContainer>(layout));
@@ -49,6 +62,60 @@ namespace DeadWater.Tests
                 {
                     Assert.IsTrue(previous == null);
                 }
+            }
+
+            yield return new ExitPlayMode();
+        }
+
+        // Confirm that UI input survives scene changes and dialogs suspend only player actions.
+        private static void VerifySceneInput(SceneScope scope, SceneId destination)
+        {
+            var player = scope.Container.Resolve<GameplayInput>().Player;
+            var ui = InputSystem.actions.FindActionMap("UI", true);
+            Assert.IsTrue(ui.enabled);
+            Assert.AreEqual(destination == SceneId.Expedition, player.enabled);
+            if (destination != SceneId.Expedition)
+            {
+                return;
+            }
+
+            scope.Container.Resolve<SceneCoordinator>().OpenConfirmation("Test input?", "OK", () => { });
+            Assert.IsFalse(player.enabled);
+            Assert.IsTrue(ui.enabled);
+            scope.Container.Resolve<IUIService>().GoBack();
+            Assert.IsTrue(player.enabled);
+        }
+
+        // Exercise both channels with a silent clip without writing settings or importing audio.
+        [UnityTest]
+        public IEnumerator AudioChannelsApplyMasterAndChannelVolumes()
+        {
+            yield return new EnterPlayMode();
+            var root = Object.FindAnyObjectByType<ApplicationLifetimeScope>();
+            var audio = root.Container.Resolve<AudioService>();
+            var clip = AudioClip.Create("Silent test", 44100, 1, 44100, false);
+            try
+            {
+                audio.ApplyVolumeSettings(new GameSettings
+                {
+                    MasterVolume = 0.5f,
+                    MusicVolume = 0.4f,
+                    EffectsVolume = 0.8f
+                });
+                audio.PlayMusic(clip);
+                audio.PlayEffect(clip);
+                var sources = root.GetComponents<AudioSource>();
+                var music = System.Array.Find(sources, source => source.loop);
+                var effects = System.Array.Find(sources, source => !source.loop);
+                Assert.AreSame(clip, music.clip);
+                Assert.AreEqual(0.2f, music.volume, 0.001f);
+                Assert.AreEqual(0.4f, effects.volume, 0.001f);
+                audio.StopMusic();
+                Assert.IsNull(music.clip);
+            }
+            finally
+            {
+                Object.Destroy(clip);
             }
 
             yield return new ExitPlayMode();

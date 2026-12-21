@@ -7,6 +7,7 @@ namespace DeadWater.Presentation.UI
         private bool _disposed;
         protected TView View { get; }
         protected IUIService Navigation { get; }
+        public virtual bool BlocksGameplayInput => true;
 
         // Connect the view's cancel action to scene navigation.
         protected ScreenPresenter(TView view, IUIService navigation)
