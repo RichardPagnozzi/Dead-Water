@@ -6,6 +6,7 @@
     "DeadWater.Gameplay",
     "DeadWater.Presentation",
     "DeadWater.Application",
+    "VContainer",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

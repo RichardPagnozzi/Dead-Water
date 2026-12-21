@@ -1,0 +1,40 @@
+using System.Collections;
+using DeadWater.Application;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using VContainer;
+
+namespace DeadWater.Tests
+{
+    public sealed class ApplicationLifetimeScopeTests
+    {
+        [UnityTest]
+        public IEnumerator ApplicationRootSurvivesSceneChangesAndChildDisposal()
+        {
+            yield return new EnterPlayMode();
+
+            var root = GetOnlyRoot();
+            Assert.That(root.Container, Is.Not.Null);
+            Assert.That(root.gameObject.scene, Is.Not.EqualTo(SceneManager.GetActiveScene()));
+
+            var child = root.CreateChild();
+            Assert.That(child.Container.Resolve<ApplicationLifetimeScope>(), Is.SameAs(root));
+            child.Dispose();
+
+            var scene = SceneManager.CreateScene("BootstrapTest");
+            yield return SceneManager.UnloadSceneAsync(scene);
+            Assert.That(GetOnlyRoot(), Is.SameAs(root));
+            Assert.That(root.Container.Resolve<ApplicationLifetimeScope>(), Is.SameAs(root));
+            yield return new ExitPlayMode();
+        }
+
+        private static ApplicationLifetimeScope GetOnlyRoot()
+        {
+            var roots = Object.FindObjectsByType<ApplicationLifetimeScope>();
+            Assert.That(roots, Has.Length.EqualTo(1));
+            return roots[0];
+        }
+    }
+}

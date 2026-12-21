@@ -4,7 +4,8 @@
   "references": [
     "DeadWater.Core",
     "DeadWater.Gameplay",
-    "DeadWater.Presentation"
+    "DeadWater.Presentation",
+    "VContainer"
   ],
   "autoReferenced": false
 }
