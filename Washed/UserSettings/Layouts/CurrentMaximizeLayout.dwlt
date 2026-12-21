@@ -24,7 +24,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 4729
+  controlID: 1293
   draggingID: 0
 --- !u!114 &2
 MonoBehaviour:
@@ -153,7 +153,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 4852
+  controlID: 1294
   draggingID: 0
 --- !u!114 &4
 MonoBehaviour:
@@ -179,7 +179,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 4755
+  controlID: 1295
   draggingID: 0
 --- !u!114 &5
 MonoBehaviour:
@@ -252,11 +252,8 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -42354
-      - m_Data: -14654
-      - m_Data: -14634
-      - m_Data: -1456
-      - m_Data: 67504
+      - m_Data: -1444
+      - m_Data: 67516
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -350,11 +347,11 @@ MonoBehaviour:
   m_ObjectsLockedBeforeSerialization: []
   m_EntityIdsLockedBeforeSerialization: []
   m_PreviewResizer:
-    m_CachedPref: 187
+    m_CachedPref: 545
     m_ControlHash: 1412526313
     m_PrefName: Preview_InspectorPreview
   m_LastInspectedObjectEntityId:
-    m_Data: 67470
+    m_Data: 67568
   m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0
@@ -380,8 +377,8 @@ MonoBehaviour:
     y: 701
     width: 1097
     height: 592
-  m_MinSize: {x: 231, y: 276}
-  m_MaxSize: {x: 10001, y: 10026}
+  m_MinSize: {x: 230, y: 250}
+  m_MaxSize: {x: 10000, y: 10000}
   m_ActualView: {fileID: 11}
   m_Panes:
   - {fileID: 10}
@@ -476,7 +473,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Art/Blockbench/Models
+    - Assets/Scripts
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -486,7 +483,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Art/Blockbench/Models
+  - Assets/Scripts
   m_LastFoldersGridSize: 16
   m_LastProjectPath: E:\Projects - Unity\Dead Water\Washed
   m_LockTracker:
@@ -495,21 +492,20 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 68378
+    - m_Data: 68140
     m_LastClickedID:
-      m_Data: 68378
+      m_Data: 68140
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 63574
-    - m_Data: 68042
-    - m_Data: 68044
-    - m_Data: 68046
-    - m_Data: 68048
-    - m_Data: 68050
-    - m_Data: 68052
-    - m_Data: 68054
-    - m_Data: 68056
-    - m_Data: 68362
+    - m_Data: 67810
+    - m_Data: 67812
+    - m_Data: 67814
+    - m_Data: 67816
+    - m_Data: 67818
+    - m_Data: 67820
+    - m_Data: 67822
+    - m_Data: 67824
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -544,14 +540,14 @@ MonoBehaviour:
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 63574
-    - m_Data: 68042
-    - m_Data: 68044
-    - m_Data: 68046
-    - m_Data: 68048
-    - m_Data: 68050
-    - m_Data: 68052
-    - m_Data: 68054
-    - m_Data: 68056
+    - m_Data: 67810
+    - m_Data: 67812
+    - m_Data: 67814
+    - m_Data: 67816
+    - m_Data: 67818
+    - m_Data: 67820
+    - m_Data: 67822
+    - m_Data: 67824
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -580,10 +576,10 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_Data: 67470
+    - m_Data: 67568
     m_LastClickedEntityId:
-      m_Data: 67470
-    m_HadKeyboardFocusLastEvent: 0
+      m_Data: 67568
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: []
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1251,9 +1247,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 29.79611, y: -0.052259814, z: 120.43623}
+    m_Target: {x: 25.654999, y: 1.2420006, z: 15.588001}
     speed: 2
-    m_Value: {x: 29.79611, y: -0.052259814, z: 120.43623}
+    m_Value: {x: 25.654999, y: 1.2420006, z: 15.588001}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1263,7 +1259,7 @@ MonoBehaviour:
   m_DoValidateTrueMetals: 0
   m_SceneViewState:
     m_AlwaysRefresh: 1
-    showFog: 1
+    showFog: 0
     showSkybox: 1
     showFlares: 1
     showImageEffects: 1
@@ -1300,13 +1296,13 @@ MonoBehaviour:
     m_gridOpacity: 0.5
     m_NearestPlaneToHandleMode: 0
   m_Rotation:
-    m_Target: {x: -0.15342441, y: 0.15583341, z: -0.024512658, w: -0.97550946}
+    m_Target: {x: 0.37241635, y: 0.467375, z: -0.22628617, w: 0.7691972}
     speed: 2
-    m_Value: {x: -0.15342113, y: 0.15583009, z: -0.024512134, w: -0.97548866}
+    m_Value: {x: 0.37241578, y: 0.4673743, z: -0.22628582, w: 0.76919603}
   m_Size:
-    m_Target: 15.689146
+    m_Target: 17.276997
     speed: 2
-    m_Value: 15.689146
+    m_Value: 17.276997
   m_Ortho:
     m_Target: 0
     speed: 2
