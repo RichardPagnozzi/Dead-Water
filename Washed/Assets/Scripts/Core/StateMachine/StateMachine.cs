@@ -2,10 +2,7 @@ using System;
 
 namespace DeadWater.Core.StateMachine
 {
-    /// <summary>
-    /// Synchronous state transitions. The owner supplies state instances and drives Update.
-    /// Transitions are allowed during Update, but not during Enter or Exit.
-    /// </summary>
+    // Allow transitions during Update or between callbacks, never during Enter or Exit.
     public sealed class StateMachine<TState> : IDisposable where TState : class, IState
     {
         private bool _transitioning;
@@ -13,18 +10,26 @@ namespace DeadWater.Core.StateMachine
 
         public TState Current { get; private set; }
 
+        // Advance the current state, if one has been entered.
         public void Update(float deltaTime)
         {
             EnsureStateMachineReady();
             Current?.Update(deltaTime);
         }
 
-        /// <summary>Reusing the current instance is a no-op. Failed transitions leave the machine idle.</summary>
+        // Ignore the active instance and leave the machine idle if a transition fails.
         public void ChangeState(TState next)
         {
             EnsureStateMachineReady();
-            if (next == null) throw new ArgumentNullException(nameof(next));
-            if (ReferenceEquals(Current, next)) return;
+            if (next == null)
+            {
+                throw new ArgumentNullException(nameof(next));
+            }
+
+            if (ReferenceEquals(Current, next))
+            {
+                return;
+            }
 
             _transitioning = true;
             try
@@ -39,14 +44,20 @@ namespace DeadWater.Core.StateMachine
             }
         }
 
+        // Exit the active state once and prevent further use.
         public void Dispose()
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
+
             EnsureStateMachineReady();
             _disposed = true;
             ExitCurrentState();
         }
 
+        // Clear the active state before running its exit callback.
         private void ExitCurrentState()
         {
             var previous = Current;
@@ -54,11 +65,18 @@ namespace DeadWater.Core.StateMachine
             previous?.Exit();
         }
 
+        // Reject operations after disposal or during entry and exit callbacks.
         private void EnsureStateMachineReady()
         {
-            if (_disposed) throw new ObjectDisposedException(nameof(StateMachine<TState>));
+            if (_disposed)
+            {
+                throw new ObjectDisposedException(nameof(StateMachine<TState>));
+            }
+
             if (_transitioning)
+            {
                 throw new InvalidOperationException("Cannot drive the state machine during Enter or Exit.");
+            }
         }
     }
 }

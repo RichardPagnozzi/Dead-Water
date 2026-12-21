@@ -10,19 +10,24 @@ public class ArcadeBoatFlat : MonoBehaviour
     public float waterLevel = 0f;
     public float boatHeightAboveWater = 0.2f;
 
-    void Update()
+    // Steer the boat with the keyboard and keep it at the configured water height.
+    private void Update()
     {
-        if (Keyboard.current == null) return;
-        var k = Keyboard.current;
-        float forward = (k.wKey.isPressed || k.upArrowKey.isPressed ? 1f : 0f)
-                      - (k.sKey.isPressed || k.downArrowKey.isPressed ? 1f : 0f);
-        float turn = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1f : 0f)
-                   - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1f : 0f);
+        var keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            return;
+        }
+
+        float forward = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f)
+            - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f);
+        float turn = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f)
+            - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f);
+
         transform.Rotate(0f, turn * turnSpeed * Time.deltaTime, 0f, Space.World);
         float speed = forward >= 0 ? forwardSpeed : reverseSpeed;
-        transform.position += transform.forward * (forward * speed * Time.deltaTime);
-        Vector3 p = transform.position;
-        p.y = waterLevel + boatHeightAboveWater;
-        transform.position = p;
+        Vector3 position = transform.position + transform.forward * (forward * speed * Time.deltaTime);
+        position.y = waterLevel + boatHeightAboveWater;
+        transform.position = position;
     }
 }

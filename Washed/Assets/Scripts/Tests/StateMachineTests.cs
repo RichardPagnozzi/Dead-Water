@@ -12,11 +12,17 @@ namespace DeadWater.Tests
             public Action<float> OnUpdate;
             public Action OnExit;
 
+            // Run the test callback for state entry.
             public void Enter() => OnEnter?.Invoke();
+
+            // Forward elapsed time to the test callback.
             public void Update(float deltaTime) => OnUpdate?.Invoke(deltaTime);
+
+            // Run the test callback for state exit.
             public void Exit() => OnExit?.Invoke();
         }
 
+        // Check lifecycle order, repeated transitions, and disposal.
         [Test]
         public void RunsCallbacksInOrderAndExitsOnce()
         {
@@ -25,7 +31,11 @@ namespace DeadWater.Tests
             var first = new State
             {
                 OnEnter = () => trace += "A",
-                OnUpdate = dt => { Assert.AreEqual(0.5f, dt); trace += "U"; },
+                OnUpdate = deltaTime =>
+                {
+                    Assert.AreEqual(0.5f, deltaTime);
+                    trace += "U";
+                },
                 OnExit = () => trace += "a"
             };
             machine.Update(1);
@@ -41,6 +51,7 @@ namespace DeadWater.Tests
             Assert.Throws<ObjectDisposedException>(() => machine.ChangeState(first));
         }
 
+        // Ensure a null target leaves the active state unchanged.
         [Test]
         public void RejectsNullWithoutExiting()
         {
@@ -51,6 +62,7 @@ namespace DeadWater.Tests
             Assert.AreSame(first, machine.Current);
         }
 
+        // Verify that a replacement state waits for the next update.
         [Test]
         public void TransitionDuringUpdateDoesNotUpdateNewStateUntilNextFrame()
         {
@@ -65,15 +77,16 @@ namespace DeadWater.Tests
             Assert.AreEqual(1, updates);
         }
 
+        // Check that failed nested transitions leave the machine reusable.
         [Test]
         public void NestedTransitionsAreRejectedAndMachineCanRecover()
         {
             using var machine = new StateMachine<IState>();
             var target = new State();
-            Action nested = () => machine.ChangeState(target);
-            Assert.Throws<InvalidOperationException>(() => machine.ChangeState(new State { OnEnter = nested }));
+            Action requestNestedTransition = () => machine.ChangeState(target);
+            Assert.Throws<InvalidOperationException>(() => machine.ChangeState(new State { OnEnter = requestNestedTransition }));
             Assert.IsNull(machine.Current);
-            machine.ChangeState(new State { OnExit = nested });
+            machine.ChangeState(new State { OnExit = requestNestedTransition });
             Assert.Throws<InvalidOperationException>(() => machine.ChangeState(target));
             Assert.IsNull(machine.Current);
             machine.ChangeState(target);

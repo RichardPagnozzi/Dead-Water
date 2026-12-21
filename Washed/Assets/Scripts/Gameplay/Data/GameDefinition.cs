@@ -10,7 +10,7 @@ namespace DeadWater.Gameplay.Data
         [SerializeField, TextArea] private string description = "";
         [SerializeField] private Sprite icon = null;
 
-        // Baked by the catalog editor so builds never need UnityEditor APIs.
+        // The editor copies the asset GUID here for use in builds.
         public string Id => id;
         public string DisplayName => displayName;
         public string Description => description;

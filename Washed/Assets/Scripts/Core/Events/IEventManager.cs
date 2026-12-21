@@ -2,18 +2,16 @@ using System;
 
 namespace DeadWater.Core.Events
 {
-    /// <summary>Main-thread, synchronous notifications keyed by the exact message type.</summary>
+    // Dispatch events on the main thread in registration order.
     public interface IEventManager
     {
+        // Register a callback for the exact message type.
         void AddListener<T>(Action<T> handler);
 
-        /// <summary>Removes the most recent matching registration, if present.</summary>
+        // Remove the most recent matching callback, if present.
         void RemoveListener<T>(Action<T> handler);
 
-        /// <summary>
-        /// Calls listeners in order, skipping removed listeners. New listeners wait for
-        /// the next invocation. An exception stops dispatch and propagates to the caller.
-        /// </summary>
+        // Call listeners synchronously in order, stopping on the first exception.
         void Invoke<T>(T message);
     }
 }

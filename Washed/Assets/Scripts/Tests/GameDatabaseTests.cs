@@ -15,6 +15,7 @@ namespace DeadWater.Tests
         private GameDefinition _first;
         private GameDefinition _second;
 
+        // Create temporary base and derived definitions for each test.
         [SetUp]
         public void CreateDefinitions()
         {
@@ -24,6 +25,7 @@ namespace DeadWater.Tests
             SetDefinitionId(_second, "second");
         }
 
+        // Release the temporary ScriptableObjects after each test.
         [TearDown]
         public void DestroyDefinitions()
         {
@@ -31,6 +33,7 @@ namespace DeadWater.Tests
             UnityEngine.Object.DestroyImmediate(_second);
         }
 
+        // Assign an ID without creating an asset on disk.
         private static void SetDefinitionId(GameDefinition definition, string id)
         {
             using var asset = new SerializedObject(definition);
@@ -38,18 +41,22 @@ namespace DeadWater.Tests
             asset.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        // Verify that every definition asset appears under its own GUID.
         [Test]
         public void CatalogIsAvailableAndValid()
         {
-            var catalog = Resources.Load<GameDatabase>(GameDatabase.ResourcePath);
+            var catalog = GameDatabase.LoadGameDatabase();
             Assert.IsTrue(catalog != null);
             var definitions = catalog.CreateDefinitionIndex().GetAllDefinitions<GameDefinition>();
             CollectionAssert.AreEquivalent(AssetDatabase.FindAssets("t:GameDefinition", new[] { "Assets" }),
                 definitions.Select(definition => definition.Id));
             foreach (var definition in definitions)
+            {
                 Assert.AreEqual(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(definition)), definition.Id);
+            }
         }
 
+        // Check typed lookups, missing IDs, and derived definitions.
         [Test]
         public void LookupsRespectTypeAndIdentity()
         {
@@ -62,6 +69,7 @@ namespace DeadWater.Tests
             Assert.Throws<KeyNotFoundException>(() => index.GetDefinition<GameDefinition>("missing"));
         }
 
+        // Ensure different definition types cannot share an ID.
         [Test]
         public void RejectsDuplicateIdsAcrossTypes()
         {
@@ -69,6 +77,7 @@ namespace DeadWater.Tests
             Assert.Throws<InvalidOperationException>(() => new DefinitionIndex(new[] { _first, _second }));
         }
 
+        // Reject missing assets and whitespace-only IDs.
         [Test]
         public void RejectsMissingReferencesAndBlankIds()
         {

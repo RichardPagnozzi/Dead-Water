@@ -6,6 +6,7 @@ namespace DeadWater.Tests
 {
     public sealed class EventManagerTests
     {
+        // Verify that only exact type matches run, in registration order.
         [Test]
         public void DispatchesOnlyExactTypesInOrder()
         {
@@ -19,6 +20,7 @@ namespace DeadWater.Tests
             Assert.AreEqual("1B", trace);
         }
 
+        // Check that each removal cancels only one matching registration.
         [Test]
         public void DuplicateListenersAreRemovedOneAtATime()
         {
@@ -34,6 +36,7 @@ namespace DeadWater.Tests
             Assert.AreEqual(1, count);
         }
 
+        // Verify that nested calls see additions and skip removed listeners.
         [Test]
         public void ChangesDuringDispatchApplyToNestedInvocations()
         {
@@ -43,7 +46,11 @@ namespace DeadWater.Tests
             events.AddListener<int>(value =>
             {
                 trace += value;
-                if (value != 1) return;
+                if (value != 1)
+                {
+                    return;
+                }
+
                 events.RemoveListener(next);
                 events.AddListener<int>(n => trace += "B" + n);
                 events.Invoke(2);
@@ -53,6 +60,7 @@ namespace DeadWater.Tests
             Assert.AreEqual("12B2", trace);
         }
 
+        // Check that disposal interrupts callbacks and prevents reuse.
         [Test]
         public void DisposalStopsDispatchAndRejectsFurtherUse()
         {
@@ -67,6 +75,7 @@ namespace DeadWater.Tests
             Assert.Throws<ObjectDisposedException>(() => events.AddListener<int>(_ => { }));
         }
 
+        // Ensure null callbacks and listener exceptions reach the caller.
         [Test]
         public void InvalidHandlersAndListenerFailuresAreVisible()
         {

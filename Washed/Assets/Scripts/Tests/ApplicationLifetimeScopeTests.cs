@@ -12,6 +12,7 @@ namespace DeadWater.Tests
 {
     public sealed class ApplicationLifetimeScopeTests
     {
+        // Verify that scene changes and child disposal preserve the shared services.
         [UnityTest]
         public IEnumerator ApplicationRootSurvivesSceneChangesAndChildDisposal()
         {
@@ -22,7 +23,8 @@ namespace DeadWater.Tests
             Assert.That(root.gameObject.scene, Is.Not.EqualTo(SceneManager.GetActiveScene()));
 
             var child = root.CreateChild();
-            Assert.AreSame(root.Container.Resolve<IGameDatabase>(), child.Container.Resolve<IGameDatabase>());
+            var database = root.Container.Resolve<IGameDatabase>();
+            Assert.That(child.Container.Resolve<IGameDatabase>(), Is.SameAs(database));
             var events = root.Container.Resolve<IEventManager>();
             Assert.That(child.Container.Resolve<IEventManager>(), Is.SameAs(events));
             Assert.That(child.Container.Resolve<ApplicationLifetimeScope>(), Is.SameAs(root));
@@ -36,6 +38,7 @@ namespace DeadWater.Tests
             yield return new ExitPlayMode();
         }
 
+        // Require exactly one live application root.
         private static ApplicationLifetimeScope GetSingleApplicationRoot()
         {
             var roots = Object.FindObjectsByType<ApplicationLifetimeScope>();
