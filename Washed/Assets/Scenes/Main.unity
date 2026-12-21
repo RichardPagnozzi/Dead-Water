@@ -533,7 +533,7 @@ Transform:
   m_GameObject: {fileID: 463789605}
   serializedVersion: 2
   m_LocalRotation: {x: 0.3404253, y: -6.396754e-17, z: 2.532114e-17, w: 0.9402716}
-  m_LocalPosition: {x: 0, y: 16.35, z: -18}
+  m_LocalPosition: {x: 0, y: 16.5, z: -18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -945,7 +945,6 @@ GameObject:
   - component: {fileID: 658358916}
   - component: {fileID: 658358917}
   - component: {fileID: 658358919}
-  - component: {fileID: 658358918}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -962,7 +961,7 @@ Transform:
   m_GameObject: {fileID: 658358915}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.15, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -988,33 +987,6 @@ MonoBehaviour:
   turnSpeed: 50
   waterLevel: 0
   boatHeightAboveWater: 0
---- !u!54 &658358918
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 658358915}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 1
-  m_Constraints: 14
-  m_CollisionDetection: 2
 --- !u!65 &658358919
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1034,8 +1006,8 @@ BoxCollider:
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.2602322, y: 2.6437883, z: 4.504759}
+  m_Center: {x: 0.00045216084, y: 0.8126936, z: 0.008180976}
 --- !u!1 &713393561
 GameObject:
   m_ObjectHideFlags: 0
@@ -1475,7 +1447,7 @@ Transform:
   m_GameObject: {fileID: 1057660220}
   serializedVersion: 2
   m_LocalRotation: {x: 0.34042534, y: -6.3066844e-17, z: 2.2833351e-17, w: 0.94027156}
-  m_LocalPosition: {x: 0, y: 16.35, z: -18}
+  m_LocalPosition: {x: 0, y: 16.5, z: -18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
