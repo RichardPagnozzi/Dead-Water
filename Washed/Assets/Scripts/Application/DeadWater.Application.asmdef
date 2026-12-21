@@ -1,0 +1,10 @@
+{
+  "name": "DeadWater.Application",
+  "rootNamespace": "DeadWater.Application",
+  "references": [
+    "DeadWater.Core",
+    "DeadWater.Gameplay",
+    "DeadWater.Presentation"
+  ],
+  "autoReferenced": false
+}

@@ -1,0 +1,7 @@
+{
+  "name": "DeadWater.Core",
+  "rootNamespace": "DeadWater.Core",
+  "references": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

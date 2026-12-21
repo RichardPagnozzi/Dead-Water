@@ -1,0 +1,23 @@
+{
+  "name": "DeadWater.Tests",
+  "rootNamespace": "DeadWater.Tests",
+  "references": [
+    "DeadWater.Core",
+    "DeadWater.Gameplay",
+    "DeadWater.Presentation",
+    "DeadWater.Application",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "autoReferenced": false,
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

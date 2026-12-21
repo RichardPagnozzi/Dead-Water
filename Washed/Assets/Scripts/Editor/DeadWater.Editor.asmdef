@@ -1,0 +1,14 @@
+{
+  "name": "DeadWater.Editor",
+  "rootNamespace": "DeadWater.Editor",
+  "references": [
+    "DeadWater.Core",
+    "DeadWater.Gameplay",
+    "DeadWater.Presentation",
+    "DeadWater.Application"
+  ],
+  "autoReferenced": false,
+  "includePlatforms": [
+    "Editor"
+  ]
+}
