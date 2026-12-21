@@ -1,0 +1,6 @@
+.statistic {
+    font-size: 20px;
+    height: 44px;
+    border-top-width: 1px;
+    border-top-color: rgb(44, 77, 84);
+}

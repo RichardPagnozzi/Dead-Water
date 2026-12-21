@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../Styles/Theme.uss" />
+    <Style src="ExpeditionHUD.uss" />
+    <ui:VisualElement class="row hud" picking-mode="Ignore">
+        <ui:Label text="AT SEA   /   EXPEDITION" class="eyebrow badge" picking-mode="Ignore" />
+        <ui:Button name="return" text="Return to harbor" class="action" />
+    </ui:VisualElement>
+</ui:UXML>

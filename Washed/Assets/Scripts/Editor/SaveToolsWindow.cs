@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using DeadWater.Application;
 using DeadWater.Application.Persistence;
+using DeadWater.Application.Scenes;
 using UnityEditor;
 using UnityEngine;
 using VContainer;
@@ -11,11 +12,17 @@ namespace DeadWater.Editor
     internal sealed class SaveToolsWindow : EditorWindow
     {
         private const string Menu = "Dead Water/Saves/";
-        private static string SaveDirectory => ApplicationLifetimeScope.SaveDirectory;
+        private static SandboxScope ActiveSandbox =>
+            EditorApplication.isPlaying ? FindAnyObjectByType<SandboxScope>() : null;
+
+        private static string SaveDirectory => ActiveSandbox != null
+            ? ActiveSandbox.SaveDirectory
+            : ApplicationLifetimeScope.SaveDirectory;
 
         private ISaveService _saves;
         private PlayerProfile _newProfile;
         private string _originalJson;
+        private string _loadedDirectory;
         private Vector2 _scroll;
         [SerializeField] private bool showSettings;
 
@@ -85,18 +92,25 @@ namespace DeadWater.Editor
             Repaint();
         }
 
-        // Use a separate service in Edit Mode and the application container in Play Mode.
+        // Resolve sandbox saves locally and discard cached references when the target changes.
         private void LoadDisplayedData()
         {
-            if (_saves != null)
+            string directory = SaveDirectory;
+            if (_saves != null && _loadedDirectory == directory)
             {
                 return;
             }
 
+            _newProfile = null;
             ISaveService saves;
             if (EditorApplication.isPlaying)
             {
-                var root = FindAnyObjectByType<ApplicationLifetimeScope>();
+                VContainer.Unity.LifetimeScope root = ActiveSandbox;
+                if (root == null)
+                {
+                    root = FindAnyObjectByType<ApplicationLifetimeScope>();
+                }
+
                 if (root == null || root.Container == null)
                 {
                     throw new InvalidOperationException("The application scope is not ready.");
@@ -126,6 +140,7 @@ namespace DeadWater.Editor
             }
 
             _originalJson = ReadSavedJson();
+            _loadedDirectory = directory;
             _saves = saves;
         }
 
@@ -202,9 +217,15 @@ namespace DeadWater.Editor
                 return;
             }
 
-            EditorGUILayout.HelpBox(EditorApplication.isPlaying
+            string notice = EditorApplication.isPlaying
                 ? "Editing live data. Save to keep changes on disk."
-                : "Save before closing this window or entering Play Mode.", MessageType.Info);
+                : "Save before closing this window or entering Play Mode.";
+            if (ActiveSandbox != null)
+            {
+                notice = "Sandbox data only. The next session starts fresh.";
+            }
+
+            EditorGUILayout.HelpBox(notice, MessageType.Info);
             using (var scroll = new EditorGUILayout.ScrollViewScope(_scroll))
             {
                 _scroll = scroll.scrollPosition;

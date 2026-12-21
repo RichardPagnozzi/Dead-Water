@@ -4,6 +4,7 @@ using DeadWater.Application.Scenes;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 using VContainer;
 
 namespace DeadWater.Tests
@@ -17,6 +18,8 @@ namespace DeadWater.Tests
             yield return new EnterPlayMode();
             var root = Object.FindAnyObjectByType<ApplicationLifetimeScope>();
             var scenes = root.Container.Resolve<ISceneService>();
+            var document = root.GetComponentInChildren<UIDocument>();
+            Assert.IsNotNull(document);
             var route = new[] { SceneId.MainMenu, SceneId.Harbor, SceneId.Expedition, SceneId.MainMenu };
             foreach (var destination in route)
             {
@@ -37,6 +40,11 @@ namespace DeadWater.Tests
                 Assert.AreEqual(1, scopes.Length);
                 Assert.AreSame(root, scopes[0].Parent);
                 Assert.AreSame(scenes, scopes[0].Container.Resolve<ISceneService>());
+                string layout = destination == SceneId.Expedition ? "ExpeditionHUD" : destination.ToString();
+                var ui = document.rootVisualElement;
+                Assert.IsNotNull(ui.Q<TemplateContainer>(layout));
+                Assert.AreEqual(1, ui.Q("Hud").childCount + ui.Q("Screen").childCount);
+                Assert.AreEqual(DisplayStyle.None, ui.Q("Loading").style.display.value);
                 if (changesScene)
                 {
                     Assert.IsTrue(previous == null);

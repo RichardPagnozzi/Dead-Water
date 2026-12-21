@@ -1,0 +1,11 @@
+.hud {
+    margin: 24px;
+}
+.badge {
+    padding: 14px;
+    background-color: rgb(17, 47, 55);
+}
+.hud .action {
+    margin: 0;
+    padding-right: 18px;
+}

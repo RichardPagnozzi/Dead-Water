@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../Styles/Theme.uss" />
+    <Style src="VoyageLog.uss" />
+    <ui:VisualElement class="page">
+        <ui:VisualElement class="card">
+            <ui:Label text="LIFETIME TOTALS" class="eyebrow" />
+            <ui:Label text="Voyage log" class="title" />
+            <ui:VisualElement class="row statistic">
+                <ui:Label text="Experience" class="muted" />
+                <ui:Label name="experience" text="0" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row statistic">
+                <ui:Label text="Enemies defeated" class="muted" />
+                <ui:Label name="enemies" text="0" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row statistic">
+                <ui:Label text="Fish caught" class="muted" />
+                <ui:Label name="fish" text="0" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row statistic">
+                <ui:Label text="Highest wave" class="muted" />
+                <ui:Label name="wave" text="0" />
+            </ui:VisualElement>
+            <ui:Button name="back" text="Back" class="action primary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

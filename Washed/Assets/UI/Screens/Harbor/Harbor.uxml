@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../Styles/Theme.uss" />
+    <Style src="Harbor.uss" />
+    <ui:VisualElement class="page harbor">
+        <ui:VisualElement class="card">
+            <ui:VisualElement class="row">
+                <ui:Label text="DOCKSIDE" class="eyebrow" />
+                <ui:Label name="balance" text="0 coins" class="muted" />
+            </ui:VisualElement>
+            <ui:Label text="Harbor" class="title" />
+            <ui:Button name="depart" text="Begin expedition" class="action primary" />
+            <ui:Button name="log" text="Voyage log" class="action" />
+            <ui:Button name="menu" text="Main menu" class="action" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

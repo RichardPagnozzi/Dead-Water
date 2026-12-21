@@ -1,0 +1,10 @@
+#message {
+    align-self: center;
+    margin-top: 24px;
+    padding: 14px 24px;
+    max-width: 90%;
+    white-space: normal;
+    color: rgb(10, 29, 37);
+    background-color: rgb(236, 179, 96);
+    font-size: 16px;
+}

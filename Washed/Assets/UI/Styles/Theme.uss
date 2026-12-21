@@ -1,0 +1,61 @@
+.page {
+    flex-grow: 1;
+    background-color: rgb(10, 29, 37);
+    align-items: center;
+    justify-content: center;
+    color: rgb(237, 233, 210);
+}
+.card {
+    width: 440px;
+    max-width: 94%;
+    padding: 30px;
+    background-color: rgb(17, 47, 55);
+    border-top-width: 3px;
+    border-top-color: rgb(117, 207, 185);
+}
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgb(117, 207, 185);
+    -unity-font-style: bold;
+}
+.title {
+    font-size: 34px;
+    -unity-font-style: bold;
+    margin-top: 6px;
+    margin-bottom: 20px;
+    white-space: normal;
+}
+.action {
+    height: 48px;
+    margin: 6px 0 0 0;
+    background-color: rgb(32, 69, 76);
+    color: rgb(237, 233, 210);
+    font-size: 17px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    padding-left: 18px;
+    border-radius: 3px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+}
+.primary {
+    color: rgb(10, 29, 37);
+    background-color: rgb(236, 179, 96);
+}
+.action:hover, .action:focus {
+    border-color: rgb(250, 245, 217);
+}
+.action:active {
+    background-color: rgb(117, 207, 185);
+    color: rgb(10, 29, 37);
+}
+.row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+.muted {
+    color: rgb(169, 197, 196);
+    font-size: 16px;
+}

@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../Styles/Theme.uss" />
+    <Style src="Loading.uss" />
+    <ui:VisualElement class="page">
+        <ui:Label text="LOADING" class="eyebrow" />
+        <ui:Label name="destination" text="Harbor" class="title" />
+        <ui:ProgressBar name="progress" low-value="0" high-value="100" />
+    </ui:VisualElement>
+</ui:UXML>

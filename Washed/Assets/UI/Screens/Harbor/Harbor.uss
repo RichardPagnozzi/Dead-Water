@@ -1,0 +1,5 @@
+.harbor {
+    align-items: flex-start;
+    padding-left: 6%;
+    background-color: rgba(10, 29, 37, 0.35);
+}

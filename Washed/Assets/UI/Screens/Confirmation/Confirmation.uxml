@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../Styles/Theme.uss" />
+    <Style src="Confirmation.uss" />
+    <ui:VisualElement class="page backdrop">
+        <ui:VisualElement class="card">
+            <ui:Label text="CONFIRM COURSE" class="eyebrow" />
+            <ui:Label name="question" text="Return to harbor?" class="title" />
+            <ui:Button name="cancel" text="Cancel" class="action" />
+            <ui:Button name="confirm" text="Return" class="action primary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

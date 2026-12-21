@@ -1,6 +1,7 @@
 using System.Collections;
 using DeadWater.Application;
 using DeadWater.Application.Persistence;
+using DeadWater.Application.Scenes;
 using DeadWater.Core.Events;
 using DeadWater.Gameplay.Data;
 using NUnit.Framework;
@@ -37,6 +38,25 @@ namespace DeadWater.Tests
             yield return SceneManager.UnloadSceneAsync(scene);
             Assert.That(GetSingleApplicationRoot(), Is.SameAs(root));
             Assert.That(root.Container.Resolve<ApplicationLifetimeScope>(), Is.SameAs(root));
+            yield return new ExitPlayMode();
+        }
+
+        // Verify that sandbox services cannot overwrite the application's active profile.
+        [UnityTest]
+        public IEnumerator SandboxUsesAnIsolatedProfile()
+        {
+            yield return new EnterPlayMode();
+            var root = GetSingleApplicationRoot();
+            var production = root.Container.Resolve<ISaveService>();
+            var originalProfile = production.CurrentProfile;
+            var sandbox = root.CreateChild<SandboxScope>();
+            var temporary = sandbox.Container.Resolve<ISaveService>();
+            Assert.AreNotSame(production, temporary);
+            Assert.AreNotEqual(ApplicationLifetimeScope.SaveDirectory, sandbox.SaveDirectory);
+            Assert.IsNotNull(temporary.CurrentProfile);
+            Assert.AreNotSame(originalProfile, temporary.CurrentProfile);
+            Assert.AreSame(originalProfile, production.CurrentProfile);
+            sandbox.Dispose();
             yield return new ExitPlayMode();
         }
 

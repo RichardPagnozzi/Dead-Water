@@ -1,7 +1,9 @@
 using DeadWater.Application.Persistence;
 using DeadWater.Application.Scenes;
+using DeadWater.Application.UI;
 using DeadWater.Core.Events;
 using DeadWater.Gameplay.Data;
+using DeadWater.Presentation.UI;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -37,6 +39,16 @@ namespace DeadWater.Application
 
             var database = GameDatabase.LoadGameDatabase();
             builder.RegisterInstance<IGameDatabase>(database.CreateDefinitionIndex());
+
+            var layouts = Resources.Load<UIDatabase>(UIDatabase.ResourcePath);
+            if (layouts == null || layouts.PanelSettings == null)
+            {
+                throw new System.InvalidOperationException("The UI database or its panel settings are missing.");
+            }
+
+            builder.RegisterInstance(new UIRoot(transform, layouts));
+            builder.Register<LoadingView>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<LoadingPresenter>();
         }
     }
 }
