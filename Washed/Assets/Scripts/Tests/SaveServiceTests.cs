@@ -37,6 +37,18 @@ namespace DeadWater.Tests
             Directory.Delete(_directory);
         }
 
+        // Load profiles written before cargo was added without resetting permanent progress.
+        [Test]
+        public void OlderProfilesStartWithEmptyCargo()
+        {
+            Directory.CreateDirectory(_directory);
+            File.WriteAllText(ProfilePath, "{\"Version\":1,\"Data\":{\"Experience\":42,\"Money\":10,\"Boats\":[]," +
+                "\"Statistics\":{\"EnemiesDefeated\":1,\"FishCaught\":2,\"HighestWave\":3}}}");
+            var profile = _saves.LoadProfile();
+            Assert.AreEqual(42, profile.Experience);
+            Assert.IsEmpty(profile.StoredCargo);
+        }
+
         // Verify that permanent upgrades, statistics and currency survive a restart.
         [Test]
         public void ProfileProgressRoundTripsAcrossSessions()

@@ -36,13 +36,14 @@ namespace DeadWater.Application
             builder.Register<EventManager>(Lifetime.Singleton).As<IEventManager>();
             builder.Register<UnitySceneLoader>(Lifetime.Singleton).As<ISceneLoader>();
             builder.Register<SceneService>(Lifetime.Singleton).As<ISceneService>();
+            builder.Register<GameFlow>(Lifetime.Singleton);
             builder.RegisterInstance<ISaveService>(new SaveService(SaveDirectory));
             builder.Register<AudioService>(Lifetime.Singleton).WithParameter(gameObject);
 
-            var database = GameDatabase.LoadGameDatabase();
+            GameDatabase database = GameDatabase.LoadGameDatabase();
             builder.RegisterInstance<IGameDatabase>(database.CreateDefinitionIndex());
 
-            var layouts = Resources.Load<UIDatabase>(UIDatabase.ResourcePath);
+            UIDatabase layouts = Resources.Load<UIDatabase>(UIDatabase.ResourcePath);
             if (layouts == null || layouts.PanelSettings == null)
             {
                 throw new System.InvalidOperationException("The UI database or its panel settings are missing.");

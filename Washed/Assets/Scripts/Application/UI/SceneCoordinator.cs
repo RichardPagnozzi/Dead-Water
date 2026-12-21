@@ -1,6 +1,6 @@
 using System;
+using System.Threading.Tasks;
 using DeadWater.Application.Persistence;
-using DeadWater.Application.Scenes;
 using DeadWater.Presentation.UI;
 using UnityEngine;
 
@@ -8,15 +8,15 @@ namespace DeadWater.Application.UI
 {
     public sealed class SceneCoordinator
     {
-        private readonly ISceneService _scenes;
+        private readonly GameFlow _flow;
         private readonly UIRoot _root;
         private readonly ISaveService _saves;
         private readonly IUIService _navigation;
 
         // Assemble presenters with the navigation history owned by this scene.
-        public SceneCoordinator(ISceneService scenes, UIRoot root, ISaveService saves, IUIService navigation)
+        public SceneCoordinator(GameFlow flow, UIRoot root, ISaveService saves, IUIService navigation)
         {
-            _scenes = scenes;
+            _flow = flow;
             _root = root;
             _saves = saves;
             _navigation = navigation;
@@ -26,21 +26,21 @@ namespace DeadWater.Application.UI
         public void OpenMainMenu()
         {
             _navigation.OpenScreen(() => new MainMenuPresenter(
-                new MainMenuView(_root.CreateView("MainMenu", UILayer.Screen)), _navigation, this, _saves));
+                new MainMenuView(_root.CreateView("MainMenu", UILayer.Screen)), _navigation, this, _saves, _flow));
         }
 
         // Allow direct Play Mode testing without creating a player profile.
         public void OpenHarbor()
         {
             _navigation.OpenScreen(() => new HarborPresenter(
-                new HarborView(_root.CreateView("Harbor", UILayer.Screen)), _navigation, this, _saves));
+                new HarborView(_root.CreateView("Harbor", UILayer.Screen)), _navigation, this, _saves, _flow));
         }
 
         // Attach the expedition controls to the HUD layer.
         public void OpenExpeditionHUD()
         {
             _navigation.OpenScreen(() => new ExpeditionHUDPresenter(
-                new ExpeditionHUDView(_root.CreateView("ExpeditionHUD", UILayer.Hud)), _navigation, this));
+                new ExpeditionHUDView(_root.CreateView("ExpeditionHUD", UILayer.Hud)), _navigation, this, _flow));
         }
 
         // Show lifetime statistics from either the harbor or the main menu.
@@ -59,16 +59,16 @@ namespace DeadWater.Application.UI
         }
 
         // Handle asynchronous failures at the boundary of UI Toolkit's synchronous click callbacks.
-        public async void NavigateToScene(SceneId destination)
+        public async void RunGameAction(Func<Task> action)
         {
             try
             {
-                await _scenes.LoadSceneAsync(destination);
+                await action();
             }
             catch (Exception error)
             {
                 Debug.LogException(error);
-                _root.ShowNotification($"Unable to load {destination}.");
+                _root.ShowNotification("Could not complete the action. Check the Console and try again.");
             }
         }
 

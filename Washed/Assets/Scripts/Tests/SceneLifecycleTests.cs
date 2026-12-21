@@ -5,6 +5,7 @@ using DeadWater.Application.Input;
 using DeadWater.Application.Persistence;
 using DeadWater.Application.Scenes;
 using DeadWater.Application.UI;
+using DeadWater.Gameplay.Expeditions;
 using DeadWater.Presentation.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -24,14 +25,28 @@ namespace DeadWater.Tests
             yield return new EnterPlayMode();
             var root = Object.FindAnyObjectByType<ApplicationLifetimeScope>();
             var scenes = root.Container.Resolve<ISceneService>();
+            var flow = root.Container.Resolve<GameFlow>();
             var document = root.GetComponentInChildren<UIDocument>();
             Assert.IsNotNull(document);
-            var route = new[] { SceneId.MainMenu, SceneId.Harbor, SceneId.Expedition, SceneId.MainMenu };
+            var route = new[] { SceneId.MainMenu, SceneId.Harbor, SceneId.Expedition, SceneId.Harbor, SceneId.MainMenu };
             foreach (var destination in route)
             {
                 var previous = Object.FindAnyObjectByType<SceneScope>();
                 bool changesScene = scenes.CurrentScene != destination;
-                var transition = scenes.LoadSceneAsync(destination);
+                if (destination == SceneId.Expedition)
+                {
+                    // Never commit rewards to a profile opened by a live editor tool.
+                    Assert.IsNull(root.Container.Resolve<ISaveService>().CurrentProfile,
+                        "Close the profile editor before running the scene preview test.");
+                }
+
+                var transition = destination switch
+                {
+                    SceneId.Expedition => flow.StartExpeditionAsync(new ExpeditionSettings()),
+                    SceneId.Harbor when flow.CurrentExpedition != null =>
+                        flow.EndExpeditionAsync(ExpeditionOutcome.Extracted),
+                    _ => scenes.LoadSceneAsync(destination)
+                };
                 if (!transition.IsCompleted)
                 {
                     Assert.IsFalse(InputSystem.actions.FindActionMap("Player", true).enabled);
@@ -51,6 +66,14 @@ namespace DeadWater.Tests
                 Assert.AreEqual(1, scopes.Length);
                 Assert.AreSame(root, scopes[0].Parent);
                 Assert.AreSame(scenes, scopes[0].Container.Resolve<ISceneService>());
+                if (destination == SceneId.Expedition)
+                {
+                    Assert.AreSame(flow.CurrentExpedition, scopes[0].Container.Resolve<ExpeditionSession>());
+                }
+                else
+                {
+                    Assert.IsNull(flow.CurrentExpedition);
+                }
                 VerifySceneInput(scopes[0], destination);
                 Assert.AreSame(root.Container.Resolve<AudioService>(), scopes[0].Container.Resolve<AudioService>());
                 string layout = destination == SceneId.Expedition ? "ExpeditionHUD" : destination.ToString();
