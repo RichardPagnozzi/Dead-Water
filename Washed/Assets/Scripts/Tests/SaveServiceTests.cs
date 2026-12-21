@@ -58,6 +58,29 @@ namespace DeadWater.Tests
             Assert.IsEmpty(Directory.GetFiles(_directory, "*.tmp"));
         }
 
+        // Preserve edits made before the first profile save without creating a placeholder file.
+        [Test]
+        public void FirstManualSavePersistsTheEditedProfile()
+        {
+            var draft = new PlayerProfile { Money = 37 };
+            Assert.IsFalse(_saves.ProfileExists());
+            Assert.AreSame(draft, _saves.CreateProfile(draft));
+            Assert.AreEqual(37, new SaveService(_directory).LoadProfile().Money);
+            Assert.Throws<InvalidOperationException>(() => _saves.CreateProfile(new PlayerProfile()));
+        }
+
+        // Manual saves must use unsaved volume changes instead of reloading the disk copy.
+        [Test]
+        public void CurrentSettingsRetainLiveChanges()
+        {
+            var settings = _saves.CurrentSettings;
+            settings.MusicVolume = 0.35f;
+            Assert.AreSame(settings, _saves.CurrentSettings);
+            Assert.IsFalse(Directory.Exists(_directory));
+            _saves.SaveSettings(_saves.CurrentSettings);
+            Assert.AreEqual(0.35f, new SaveService(_directory).CurrentSettings.MusicVolume);
+        }
+
         // Confirm that readable JSON can be edited manually during development.
         [Test]
         public void ManualJsonEditsAreLoaded()

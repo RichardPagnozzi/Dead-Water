@@ -5,7 +5,8 @@
     "DeadWater.Core",
     "DeadWater.Gameplay",
     "DeadWater.Presentation",
-    "DeadWater.Application"
+    "DeadWater.Application",
+    "VContainer"
   ],
   "autoReferenced": false,
   "includePlatforms": [

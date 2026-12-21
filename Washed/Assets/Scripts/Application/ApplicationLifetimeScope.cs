@@ -10,6 +10,8 @@ namespace DeadWater.Application
     [DisallowMultipleComponent]
     public sealed class ApplicationLifetimeScope : LifetimeScope
     {
+        public static string SaveDirectory => System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "Saves");
+
         // Create the application root before the first scene loads.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void InitializeApplicationScope()
@@ -28,8 +30,7 @@ namespace DeadWater.Application
         protected override void Configure(IContainerBuilder builder)
         {
             builder.Register<EventManager>(Lifetime.Singleton).As<IEventManager>();
-            var saveDirectory = System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "Saves");
-            builder.RegisterInstance<ISaveService>(new SaveService(saveDirectory));
+            builder.RegisterInstance<ISaveService>(new SaveService(SaveDirectory));
 
             var database = GameDatabase.LoadGameDatabase();
             builder.RegisterInstance<IGameDatabase>(database.CreateDefinitionIndex());

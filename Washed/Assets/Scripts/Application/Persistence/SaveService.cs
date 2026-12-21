@@ -5,19 +5,24 @@ namespace DeadWater.Application.Persistence
 {
     public sealed class SaveService : ISaveService
     {
+        public const string ProfileFileName = "profile-1.json";
+        public const string SettingsFileName = "settings.json";
+
         private readonly SaveFile<PlayerProfile> _profile;
         private readonly SaveFile<GameSettings> _settings;
+        private GameSettings _currentSettings;
 
         public PlayerProfile CurrentProfile { get; private set; }
+        public GameSettings CurrentSettings => _currentSettings ?? LoadSettings();
 
         // Resolve storage paths without creating files during application startup.
         public SaveService(string directory)
         {
             string root = Path.GetFullPath(directory);
             // Keep the original filename so existing progress and backups remain usable.
-            _profile = new SaveFile<PlayerProfile>(Path.Combine(root, "profile-1.json"),
+            _profile = new SaveFile<PlayerProfile>(Path.Combine(root, ProfileFileName),
                 profile => profile.ValidateProfile());
-            _settings = new SaveFile<GameSettings>(Path.Combine(root, "settings.json"),
+            _settings = new SaveFile<GameSettings>(Path.Combine(root, SettingsFileName),
                 settings => settings.ValidateSettings());
         }
 
@@ -25,9 +30,9 @@ namespace DeadWater.Application.Persistence
         public bool ProfileExists() => _profile.Exists;
 
         // Activate a new profile only after its first save succeeds.
-        public PlayerProfile CreateProfile()
+        public PlayerProfile CreateProfile(PlayerProfile initialProfile = null)
         {
-            var profile = new PlayerProfile();
+            var profile = initialProfile ?? new PlayerProfile();
             _profile.CreateSave(profile);
             CurrentProfile = profile;
             return profile;
@@ -63,9 +68,17 @@ namespace DeadWater.Application.Persistence
         }
 
         // Leave first-launch defaults in memory until the player saves settings.
-        public GameSettings LoadSettings() => _settings.Exists ? _settings.LoadSave() : new GameSettings();
+        public GameSettings LoadSettings()
+        {
+            _currentSettings = _settings.Exists ? _settings.LoadSave() : new GameSettings();
+            return _currentSettings;
+        }
 
         // Persist device settings independently of player progress.
-        public void SaveSettings(GameSettings settings) => _settings.WriteSave(settings);
+        public void SaveSettings(GameSettings settings)
+        {
+            _settings.WriteSave(settings);
+            _currentSettings = settings;
+        }
     }
 }

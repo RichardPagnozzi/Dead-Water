@@ -3,12 +3,13 @@ namespace DeadWater.Application.Persistence
     public interface ISaveService
     {
         PlayerProfile CurrentProfile { get; }
+        GameSettings CurrentSettings { get; }
 
         // Check for a primary save or a recoverable backup.
         bool ProfileExists();
 
         // Persist a new profile without replacing existing progress.
-        PlayerProfile CreateProfile();
+        PlayerProfile CreateProfile(PlayerProfile initialProfile = null);
 
         // Activate a validated profile, recovering from backup when necessary.
         PlayerProfile LoadProfile();
