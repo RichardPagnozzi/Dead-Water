@@ -119,7 +119,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 93
+  controlID: 99
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -272,8 +272,8 @@ MonoBehaviour:
     y: 0
     width: 1462
     height: 1284
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 226}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 13}
   m_Panes:
   - {fileID: 13}
@@ -694,19 +694,12 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -122574
-      - m_Data: -77962
-      - m_Data: -70600
-      - m_Data: -21740
-      - m_Data: -21720
-      - m_Data: -21652
-      - m_Data: -21624
-      - m_Data: -21604
-      - m_Data: -21584
-      - m_Data: -21532
-      - m_Data: -21528
-      - m_Data: -21524
-      - m_Data: -1420
+      - m_Data: -18930
+      - m_Data: -9850
+      - m_Data: -9848
+      - m_Data: -8034
+      - m_Data: -2242
+      - m_Data: -1478
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -774,7 +767,7 @@ MonoBehaviour:
   m_ObjectsLockedBeforeSerialization: []
   m_EntityIdsLockedBeforeSerialization: []
   m_PreviewResizer:
-    m_CachedPref: 540
+    m_CachedPref: 182
     m_ControlHash: 1412526313
     m_PrefName: Preview_InspectorPreview
   m_LastInspectedObjectEntityId:
@@ -872,7 +865,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scripts/Core
+    - Assets/Scripts
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -882,7 +875,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Scripts/Core
+  - Assets/Scripts
   m_LastFoldersGridSize: 16
   m_LastProjectPath: E:\Projects - Unity\Dead Water\Washed
   m_LockTracker:
@@ -891,28 +884,25 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 79792
+    - m_Data: 68290
     m_LastClickedID:
-      m_Data: 79792
+      m_Data: 68290
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64194
-    - m_Data: 68250
-    - m_Data: 68252
-    - m_Data: 68254
-    - m_Data: 68256
-    - m_Data: 68258
-    - m_Data: 68260
-    - m_Data: 68262
-    - m_Data: 68580
-    - m_Data: 68648
-    - m_Data: 68654
-    - m_Data: 68658
+    - m_Data: 64218
+    - m_Data: 68276
+    - m_Data: 68278
+    - m_Data: 68280
+    - m_Data: 68282
+    - m_Data: 68284
+    - m_Data: 68286
+    - m_Data: 68288
+    - m_Data: 68298
     - m_Data: 68662
     m_RenameOverlay:
       m_UserAcceptedRename: 0
-      m_Name: Textures
-      m_OriginalName: Textures
+      m_Name: 
+      m_OriginalName: 
       m_EditFieldRect:
         serializedVersion: 2
         x: 0
@@ -920,10 +910,10 @@ MonoBehaviour:
         width: 0
         height: 0
       m_UserData:
-        m_Data: 68662
+        m_Data: 0
       m_IsWaitingForDelay: 0
       m_IsRenaming: 0
-      m_OriginalEventType: 0
+      m_OriginalEventType: 11
       m_IsRenamingFilename: 1
       m_TrimLeadingAndTrailingWhitespace: 0
       m_ClientGUIView: {fileID: 10}
@@ -942,15 +932,19 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64194
-    - m_Data: 68250
-    - m_Data: 68252
-    - m_Data: 68254
-    - m_Data: 68256
-    - m_Data: 68258
-    - m_Data: 68260
-    - m_Data: 68262
-    - m_Data: 68264
+    - m_Data: 64218
+    - m_Data: 68276
+    - m_Data: 68278
+    - m_Data: 68280
+    - m_Data: 68282
+    - m_Data: 68284
+    - m_Data: 68286
+    - m_Data: 68288
+    - m_Data: 68290
+    - m_Data: 68292
+    - m_Data: 68294
+    - m_Data: 68296
+    - m_Data: 68298
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -985,8 +979,8 @@ MonoBehaviour:
     m_ExpandedInstanceIDs: []
     m_RenameOverlay:
       m_UserAcceptedRename: 0
-      m_Name: 
-      m_OriginalName: 
+      m_Name: MainMenu
+      m_OriginalName: MainMenu
       m_EditFieldRect:
         serializedVersion: 2
         x: 0
@@ -994,10 +988,10 @@ MonoBehaviour:
         width: 0
         height: 0
       m_UserData:
-        m_Data: 0
+        m_Data: 65336
       m_IsWaitingForDelay: 0
       m_IsRenaming: 0
-      m_OriginalEventType: 11
+      m_OriginalEventType: 0
       m_IsRenamingFilename: 1
       m_TrimLeadingAndTrailingWhitespace: 0
       m_ClientGUIView: {fileID: 10}
@@ -1622,9 +1616,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 23.523144, y: 4.964367, z: 26.840334}
+    m_Target: {x: -16.706274, y: -6.7945337, z: 6.7185807}
     speed: 2
-    m_Value: {x: 23.523144, y: 4.964367, z: 26.840334}
+    m_Value: {x: -16.706274, y: -6.7945337, z: 6.7185807}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1671,13 +1665,13 @@ MonoBehaviour:
     m_gridOpacity: 0.5
     m_NearestPlaneToHandleMode: 0
   m_Rotation:
-    m_Target: {x: 0.22264111, y: -0.106505275, z: 0.024477074, w: 0.968759}
+    m_Target: {x: 0.1630783, y: -0.55351233, z: 0.111567415, w: 0.8090663}
     speed: 2
-    m_Value: {x: 0.2226405, y: -0.106504984, z: 0.024477007, w: 0.9687563}
+    m_Value: {x: 0.1630778, y: -0.55351067, z: 0.11156708, w: 0.8090639}
   m_Size:
-    m_Target: 21.237284
+    m_Target: 13.199452
     speed: 2
-    m_Value: 21.237284
+    m_Value: 13.199452
   m_Ortho:
     m_Target: 0
     speed: 2

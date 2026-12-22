@@ -12,6 +12,9 @@ namespace DeadWater.Application.Persistence
         // Persist a new profile without replacing existing progress.
         PlayerProfile CreateProfile(PlayerProfile initialProfile = null);
 
+        // Replace the single profile while retaining the previous save as a backup.
+        void ReplaceProfile();
+
         // Activate a validated profile, recovering from backup when necessary.
         PlayerProfile LoadProfile();
 

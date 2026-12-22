@@ -37,6 +37,19 @@ namespace DeadWater.Tests
         private SaveService _saves;
         private GameFlow _flow;
 
+        // Verify that only a confirmed restart replaces progress and leaves preferences intact.
+        [Test]
+        public async Task RestartReplacesProfileAndKeepsSettings()
+        {
+            _saves.CreateProfile(new PlayerProfile { Experience = 42 });
+            _saves.SaveSettings(new GameSettings { MusicVolume = 0.25f });
+            Assert.Throws<InvalidOperationException>(() => _saves.CreateProfile());
+            await _flow.RestartGameAsync();
+            Assert.AreEqual(SceneId.Harbor, _scenes.CurrentScene);
+            Assert.AreEqual(0, _saves.LoadProfile().Experience);
+            Assert.AreEqual(0.25f, _saves.LoadSettings().MusicVolume);
+        }
+
         // Use real persistence in a unique test directory for every run.
         [SetUp]
         public void CreateTestGame()

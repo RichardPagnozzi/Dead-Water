@@ -50,6 +50,35 @@ namespace DeadWater.Application.UI
                 new VoyageLogView(_root.CreateView("VoyageLog", UILayer.Screen)), _navigation, _saves));
         }
 
+        // Open the cargo list even when the player has no save.
+        public void OpenCollection()
+        {
+            _navigation.OpenScreen(() => new CollectionPresenter(
+                new CollectionView(_root.CreateView("Collection", UILayer.Screen)), _navigation, _saves.CurrentProfile));
+        }
+
+        // Load preferences before attaching the screen so a failed read leaves the menu usable.
+        public void OpenSettings()
+        {
+            try
+            {
+                var settings = _saves.CurrentSettings;
+                _navigation.OpenScreen(() => new SettingsPresenter(
+                    new SettingsView(_root.CreateView("Settings", UILayer.Screen)), _navigation, this, _saves, settings));
+            }
+            catch (Exception error)
+            {
+                ReportSettingsError(error);
+            }
+        }
+
+        // Report preferences errors independently of the player profile.
+        public void ReportSettingsError(Exception error)
+        {
+            Debug.LogException(error);
+            _root.ShowNotification("Could not read or save settings. Check the Console and try again.");
+        }
+
         // Request confirmation before performing the supplied action.
         public void OpenConfirmation(string question, string action, Action confirmed)
         {

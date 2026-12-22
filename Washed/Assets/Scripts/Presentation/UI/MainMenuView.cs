@@ -5,29 +5,45 @@ namespace DeadWater.Presentation.UI
 {
     public sealed class MainMenuView : ScreenView
     {
-        private readonly Button _play;
-        private readonly Button _log;
+        private readonly Button _newGame;
+        private readonly Button _continueGame;
+        private readonly Button _settings;
+        private readonly Button _collection;
 
-        public event Action PlayRequested
+        public event Action NewGameRequested
         {
-            add => _play.clicked += value;
-            remove => _play.clicked -= value;
+            add => _newGame.clicked += value;
+            remove => _newGame.clicked -= value;
         }
 
-        public event Action LogRequested
+        public event Action ContinueGameRequested
         {
-            add => _log.clicked += value;
-            remove => _log.clicked -= value;
+            add => _continueGame.clicked += value;
+            remove => _continueGame.clicked -= value;
         }
 
-        // Bind the MainMenu layout to its user actions.
+        public event Action SettingsRequested
+        {
+            add => _settings.clicked += value;
+            remove => _settings.clicked -= value;
+        }
+
+        public event Action CollectionRequested
+        {
+            add => _collection.clicked += value;
+            remove => _collection.clicked -= value;
+        }
+
+        // Bind the MainMenu layout to its controls.
         public MainMenuView(VisualElement root) : base(root)
         {
-            _play = RequireElement<Button>("play");
-            _log = RequireElement<Button>("log");
+            _newGame = RequireElement<Button>("new-game");
+            _continueGame = RequireElement<Button>("continue-game");
+            _settings = RequireElement<Button>("settings");
+            _collection = RequireElement<Button>("collection");
         }
 
-        // Label the primary action according to the single profile's availability.
-        public void SetPlayLabel(string label) => _play.text = label;
+        // Keep the continuation option visible even on first launch.
+        public void SetContinueAvailable(bool available) => _continueGame.SetEnabled(available);
     }
 }

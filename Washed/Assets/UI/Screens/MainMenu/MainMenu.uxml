@@ -1,12 +1,25 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <Style src="../../Styles/Theme.uss" />
     <Style src="MainMenu.uss" />
-    <ui:VisualElement class="page">
-        <ui:VisualElement class="card">
-            <ui:Label text="01   /   HOME PORT" class="eyebrow" />
-            <ui:Label text="Dead Water" class="title masthead" />
-            <ui:Button name="play" text="Start game" class="action primary" />
-            <ui:Button name="log" text="Voyage log" class="action" />
+    <ui:VisualElement class="sea">
+        <ui:Label text="Dead Water" class="masthead" />
+        <ui:VisualElement class="ornament" picking-mode="Ignore">
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="anchor" />
+            <ui:VisualElement class="divider" />
+        </ui:VisualElement>
+        <ui:VisualElement class="options">
+            <ui:Button name="new-game" text="New Game" class="option">
+                <ui:VisualElement class="marker" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="continue-game" text="Continue Game" class="option">
+                <ui:VisualElement class="marker" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="settings" text="Settings" class="option">
+                <ui:VisualElement class="marker" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="collection" text="Collection" class="option">
+                <ui:VisualElement class="marker" picking-mode="Ignore" />
+            </ui:Button>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

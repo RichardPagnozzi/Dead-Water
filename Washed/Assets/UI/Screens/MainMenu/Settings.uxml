@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MainMenu.uss" />
+    <ui:VisualElement class="sea">
+        <ui:VisualElement class="sheet">
+            <ui:Label text="Settings" class="heading" />
+            <ui:Slider name="master" label="Master" low-value="0" high-value="1" value="1" />
+            <ui:Slider name="music" label="Music" low-value="0" high-value="1" value="1" />
+            <ui:Slider name="effects" label="Effects" low-value="0" high-value="1" value="1" />
+            <ui:Button name="apply" text="Apply" class="option" />
+            <ui:Button name="back" text="Back" class="option" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

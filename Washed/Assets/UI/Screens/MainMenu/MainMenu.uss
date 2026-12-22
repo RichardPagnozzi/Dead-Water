@@ -1,5 +1,147 @@
-.masthead {
-    font-size: 52px;
-    letter-spacing: -1px;
-    margin-bottom: 38px;
+.sea {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: #10171C;
+    background-image: url("../../../Art/Shared Sprites/Main_Menu_BG.png");
+    background-size: cover;
+    background-position: center;
+    color: #D6D3C5;
+    -unity-font-definition: url("../../../Art/Fonts/BarlowCondensed-Regular.ttf");
+    font-size: 24px;
+    text-shadow: 0 2px 5px #10171C;
+}
+
+.sea Label, .sea .option {
+    margin: 0;
+    padding: 0;
+    color: #D6D3C5;
+    -unity-text-align: middle-center;
+}
+
+.sea .masthead, .sea .heading, .sea Slider Label {
+    -unity-font-definition: url("../../../Art/Fonts/Cinzel-Regular.ttf");
+}
+
+.sea .masthead {
+    font-size: 84px;
+    letter-spacing: 5px;
+    height: 110px;
+    max-width: 100%;
+}
+
+.ornament {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 78px;
+    width: 510px;
+    max-width: 95%;
+}
+
+.divider {
+    background-image: url("../../../Art/Shared Sprites/Burgundy Tapered Divider Line.png");
+    width: 43%;
+    height: 72px;
+}
+
+.anchor {
+    background-image: url("../../../Art/Shared Sprites/Corrupted_Anchor.png");
+    background-size: contain;
+    width: 80px;
+    height: 76px;
+    flex-shrink: 0;
+}
+
+.options {
+    margin-top: 32px;
+    margin-bottom: 28px;
+}
+
+.sea .option {
+    align-self: center;
+    width: 256px;
+    height: 49px;
+    background-image: none;
+    background-color: transparent;
+    border-width: 0;
+    font-size: 29px;
+    letter-spacing: 1px;
+    -unity-font-definition: url("../../../Art/Fonts/BarlowCondensed-Regular.ttf");
+    transition-property: color;
+    transition-duration: 120ms;
+}
+
+.marker {
+    position: absolute;
+    top: 21px;
+    left: 28px;
+    width: 7px;
+    height: 7px;
+    rotate: 45deg;
+    background-color: #B49A65;
+    opacity: 0;
+}
+
+.sea .option:focus, .sea .option:hover {
+    color: #B49A65;
+}
+
+.option:focus .marker, .option:hover .marker {
+    opacity: 1;
+}
+
+.sea .option:active {
+    color: #873B48;
+}
+
+.sea .option:disabled {
+    color: #879B9B;
+    opacity: 0.65;
+}
+
+.option:disabled .marker {
+    opacity: 0;
+}
+
+.sheet {
+    width: 460px;
+    max-width: 95%;
+    padding: 28px 40px;
+    background-color: rgba(16, 23, 28, 0.92);
+    border-top-width: 2px;
+    border-top-color: #873B48;
+}
+
+.sea .heading {
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+.sea .subtitle {
+    color: #B49A65;
+}
+
+.sheet Slider {
+    height: 42px;
+    margin-bottom: 12px;
+}
+
+.sea Slider Label {
+    font-size: 18px;
+    -unity-text-align: middle-left;
+}
+
+.sheet Slider .unity-base-slider__dragger {
+    background-color: #B49A65;
+}
+
+.sheet ScrollView {
+    height: 188px;
+    margin: 12px 0;
+}
+
+.sea .cargo-item {
+    white-space: normal;
+    margin-bottom: 6px;
 }

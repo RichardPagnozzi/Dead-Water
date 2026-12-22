@@ -10,7 +10,7 @@ namespace DeadWater.Application.UI
         private readonly ISaveService _saves;
         private readonly GameFlow _flow;
 
-        // Offer a first launch or continuation without exposing destructive profile actions.
+        // Connect the four menu actions and reflect save availability.
         public MainMenuPresenter(MainMenuView view, IUIService navigation, SceneCoordinator coordinator,
             ISaveService saves, GameFlow flow)
             : base(view, navigation)
@@ -18,21 +18,34 @@ namespace DeadWater.Application.UI
             _coordinator = coordinator;
             _saves = saves;
             _flow = flow;
-            View.SetPlayLabel(saves.CurrentProfile != null || saves.ProfileExists() ? "Continue" : "Start game");
-            View.PlayRequested += EnterHarbor;
-            View.LogRequested += OpenVoyageLog;
+            View.SetContinueAvailable(HasProfile());
+            View.NewGameRequested += RequestNewGame;
+            View.ContinueGameRequested += ContinueGame;
+            View.SettingsRequested += _coordinator.OpenSettings;
+            View.CollectionRequested += OpenCollection;
         }
 
-        // Create a real profile only when the player explicitly starts a new game.
-        private void EnterHarbor()
+        // Include recoverable backups when deciding whether progress exists.
+        private bool HasProfile() => _saves.CurrentProfile != null || _saves.ProfileExists();
+
+        // Require explicit confirmation before replacing the single save.
+        private void RequestNewGame()
         {
-            _coordinator.RunGameAction(() => _saves.CurrentProfile != null || _saves.ProfileExists()
-                ? _flow.ContinueGameAsync()
-                : _flow.StartNewGameAsync());
+            if (HasProfile())
+            {
+                _coordinator.OpenConfirmation("Replace your save? All progress and lifetime stats will reset.",
+                    "Replace save", () => _coordinator.RunGameAction(_flow.RestartGameAsync));
+                return;
+            }
+
+            _coordinator.RunGameAction(_flow.StartNewGameAsync);
         }
 
-        // Allow an empty log on first launch without writing a save.
-        private void OpenVoyageLog()
+        // Resume the existing profile in the harbor.
+        private void ContinueGame() => _coordinator.RunGameAction(_flow.ContinueGameAsync);
+
+        // Read stored cargo without starting a new game.
+        private void OpenCollection()
         {
             try
             {
@@ -41,7 +54,7 @@ namespace DeadWater.Application.UI
                     _saves.LoadProfile();
                 }
 
-                _coordinator.OpenVoyageLog();
+                _coordinator.OpenCollection();
             }
             catch (Exception error)
             {
@@ -52,8 +65,10 @@ namespace DeadWater.Application.UI
         // Stop accepting menu actions after leaving the scene.
         protected override void RemoveListeners()
         {
-            View.PlayRequested -= EnterHarbor;
-            View.LogRequested -= OpenVoyageLog;
+            View.NewGameRequested -= RequestNewGame;
+            View.ContinueGameRequested -= ContinueGame;
+            View.SettingsRequested -= _coordinator.OpenSettings;
+            View.CollectionRequested -= OpenCollection;
         }
     }
 }

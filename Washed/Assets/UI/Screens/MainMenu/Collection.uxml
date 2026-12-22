@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MainMenu.uss" />
+    <ui:VisualElement class="sea">
+        <ui:VisualElement class="sheet">
+            <ui:Label text="Collection" class="heading" />
+            <ui:Label text="Stored cargo" class="subtitle" />
+            <ui:ScrollView name="cargo" horizontal-scroller-visibility="Hidden" />
+            <ui:Button name="back" text="Back" class="option" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

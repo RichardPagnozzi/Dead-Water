@@ -30,6 +30,14 @@ namespace DeadWater.Application
             return _scenes.LoadSceneAsync(SceneId.Harbor);
         }
 
+        // Replace progress only after the player confirms a restart in the menu.
+        public Task RestartGameAsync()
+        {
+            RequireScene(SceneId.MainMenu);
+            _saves.ReplaceProfile();
+            return _scenes.LoadSceneAsync(SceneId.Harbor);
+        }
+
         // Reuse an active profile or restore the saved one before entering the harbor.
         public Task ContinueGameAsync()
         {

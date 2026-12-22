@@ -39,6 +39,14 @@ namespace DeadWater.Application.Persistence
             return profile;
         }
 
+        // Activate the fresh profile only after the previous save rotates safely.
+        public void ReplaceProfile()
+        {
+            var profile = new PlayerProfile();
+            _profile.WriteSave(profile);
+            CurrentProfile = profile;
+        }
+
         // Keep the active profile intact if reloading fails.
         public PlayerProfile LoadProfile()
         {
