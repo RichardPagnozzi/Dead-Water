@@ -77,10 +77,15 @@ namespace DeadWater.Tests
                 VerifySceneInput(scopes[0], destination);
                 Assert.AreSame(root.Container.Resolve<AudioService>(), scopes[0].Container.Resolve<AudioService>());
                 string layout = destination == SceneId.Expedition ? "ExpeditionHUD" : destination.ToString();
-                var ui = document.rootVisualElement;
-                Assert.IsNotNull(ui.Q<TemplateContainer>(layout));
-                Assert.AreEqual(1, ui.Q("Hud").childCount + ui.Q("Screen").childCount);
-                Assert.AreEqual(DisplayStyle.None, ui.Q("Loading").style.display.value);
+                var screen = scopes[0].GetComponentInChildren<UIDocument>();
+                Assert.IsNotNull(screen);
+                Assert.AreEqual(layout, screen.visualTreeAsset.name);
+                Assert.AreSame(document.panelSettings, screen.panelSettings);
+                Assert.AreEqual(DisplayStyle.None, document.rootVisualElement.style.display.value);
+                if (destination == SceneId.MainMenu)
+                {
+                    VerifyMenuNavigation(scopes[0], screen);
+                }
                 if (changesScene)
                 {
                     Assert.IsTrue(previous == null);
@@ -88,6 +93,32 @@ namespace DeadWater.Tests
             }
 
             yield return new ExitPlayMode();
+        }
+
+        // Check duplicate prevention, prefab injection, modal priority and screen restoration.
+        private static void VerifyMenuNavigation(SceneScope scope, UIDocument menu)
+        {
+            var manager = scope.Container.Resolve<UIManager>();
+            Assert.IsNotNull(menu.GetComponent<MainMenuPresenter>());
+            Assert.IsNotNull(menu.GetComponent<MainMenuView>());
+            manager.Show("Settings");
+            manager.Show("Settings");
+            Assert.AreEqual(1, scope.GetComponentsInChildren<SettingsPresenter>().Length);
+            Assert.AreEqual(DisplayStyle.None, menu.rootVisualElement.style.display.value);
+            var settings = scope.GetComponentInChildren<SettingsView>();
+            Assert.IsNotNull(settings);
+            var slider = settings.GetComponent<UIDocument>().rootVisualElement.Q<Slider>("music");
+            slider.value = 0.37f;
+            ConfirmationPresenter.ShowConfirmation(manager, "Test?", "OK", () => { });
+            Assert.IsNull(manager.OpenModal("Confirmation"));
+            Assert.IsFalse(slider.enabledInHierarchy);
+            manager.GoBack();
+            Assert.IsTrue(slider.enabledInHierarchy);
+            Assert.AreEqual(0.37f, slider.value);
+            manager.GoBack();
+            manager.GoBack();
+            Assert.AreEqual(DisplayStyle.Flex, menu.rootVisualElement.style.display.value);
+            Assert.AreEqual(1, scope.GetComponentsInChildren<UIDocument>().Length);
         }
 
         // Confirm that UI input survives scene changes and dialogs suspend only player actions.
@@ -102,10 +133,10 @@ namespace DeadWater.Tests
                 return;
             }
 
-            scope.Container.Resolve<SceneCoordinator>().OpenConfirmation("Test input?", "OK", () => { });
+            ConfirmationPresenter.ShowConfirmation(scope.Container.Resolve<UIManager>(), "Test input?", "OK", () => { });
             Assert.IsFalse(player.enabled);
             Assert.IsTrue(ui.enabled);
-            scope.Container.Resolve<IUIService>().GoBack();
+            scope.Container.Resolve<UIManager>().GoBack();
             Assert.IsTrue(player.enabled);
         }
 

@@ -1,10 +1,8 @@
 using DeadWater.Application.Audio;
 using DeadWater.Application.Persistence;
 using DeadWater.Application.Scenes;
-using DeadWater.Application.UI;
 using DeadWater.Core.Events;
 using DeadWater.Gameplay.Data;
-using DeadWater.Presentation.UI;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -43,15 +41,14 @@ namespace DeadWater.Application
             GameDatabase database = GameDatabase.LoadGameDatabase();
             builder.RegisterInstance<IGameDatabase>(database.CreateDefinitionIndex());
 
-            UIDatabase layouts = Resources.Load<UIDatabase>(UIDatabase.ResourcePath);
-            if (layouts == null || layouts.PanelSettings == null)
-            {
-                throw new System.InvalidOperationException("The UI database or its panel settings are missing.");
-            }
+            builder.RegisterBuildCallback(CreateLoadingOverlay);
+        }
 
-            builder.RegisterInstance(new UIRoot(transform, layouts));
-            builder.Register<LoadingView>(Lifetime.Singleton);
-            builder.RegisterEntryPoint<LoadingPresenter>();
+        // Keep the loading prefab alive while the outgoing scene releases its screens.
+        private void CreateLoadingOverlay(IObjectResolver resolver)
+        {
+            var prefab = Resources.Load<GameObject>("DeadWater/UI/Loading");
+            resolver.Instantiate(prefab, transform);
         }
     }
 }

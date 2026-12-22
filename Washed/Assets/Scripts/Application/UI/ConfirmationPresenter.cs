@@ -1,34 +1,61 @@
 using System;
 using DeadWater.Presentation.UI;
+using UnityEngine;
+using VContainer;
 
 namespace DeadWater.Application.UI
 {
-    public sealed class ConfirmationPresenter : ScreenPresenter<ConfirmationView>
+    [RequireComponent(typeof(ConfirmationView))]
+    public sealed class ConfirmationPresenter : MonoBehaviour
     {
-        private readonly Action _confirmed;
+        private ConfirmationView _view;
+        private UIManager _ui;
+        private Action _confirmed;
 
-        // Route cancellation and confirmation through the same modal lifetime.
-        public ConfirmationPresenter(ConfirmationView view, IUIService navigation,
-            string question, string action, Action confirmed) : base(view, navigation)
+        // Receive external services before the prefab is enabled.
+        [Inject]
+        public void InitializePresenter(UIManager ui)
         {
+            _ui = ui;
+        }
+
+        // Connect the presenter to the current document controls.
+        private void OnEnable()
+        {
+            _view = GetComponent<ConfirmationView>();
+            _view.CancelRequested += _ui.GoBack;
+            _view.ConfirmRequested += ConfirmAction;
+        }
+
+        // Supply the question and callback only when a new dialog opens.
+        public static void ShowConfirmation(UIManager ui, string question, string action, Action confirmed)
+        {
+            var dialog = ui.OpenModal("Confirmation");
+            if (dialog != null)
+            {
+                dialog.GetComponent<ConfirmationPresenter>().SetPrompt(question, action, confirmed);
+            }
+        }
+
+        // Configure the prompt after the prefab is active.
+        public void SetPrompt(string question, string action, Action confirmed)
+        {
+            _view.SetPrompt(question, action);
             _confirmed = confirmed;
-            View.SetPrompt(question, action);
-            View.CancelRequested += GoBack;
-            View.ConfirmRequested += ConfirmAction;
         }
 
         // Restore input before invoking code that may change scenes.
         private void ConfirmAction()
         {
-            GoBack();
+            _ui.GoBack();
             _confirmed();
         }
 
         // Detach both dialog actions when the modal closes.
-        protected override void RemoveListeners()
+        private void OnDisable()
         {
-            View.CancelRequested -= GoBack;
-            View.ConfirmRequested -= ConfirmAction;
+            _view.CancelRequested -= _ui.GoBack;
+            _view.ConfirmRequested -= ConfirmAction;
         }
     }
 }

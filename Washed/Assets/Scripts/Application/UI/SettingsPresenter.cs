@@ -1,23 +1,34 @@
 using System;
 using DeadWater.Application.Persistence;
 using DeadWater.Presentation.UI;
+using UnityEngine;
+using VContainer;
 
 namespace DeadWater.Application.UI
 {
-    public sealed class SettingsPresenter : ScreenPresenter<SettingsView>
+    [RequireComponent(typeof(SettingsView))]
+    public sealed class SettingsPresenter : MonoBehaviour
     {
-        private readonly ISaveService _saves;
-        private readonly SceneCoordinator _coordinator;
+        private SettingsView _view;
+        private UIManager _ui;
+        private ISaveService _saves;
 
-        // Edit a copy of the saved volume levels until the player applies them.
-        public SettingsPresenter(SettingsView view, IUIService navigation, SceneCoordinator coordinator,
-            ISaveService saves, GameSettings settings) : base(view, navigation)
+        // Receive external services before the prefab is enabled.
+        [Inject]
+        public void InitializePresenter(UIManager ui, ISaveService saves)
         {
+            _ui = ui;
             _saves = saves;
-            _coordinator = coordinator;
-            View.SetVolumes(settings.MasterVolume, settings.MusicVolume, settings.EffectsVolume);
-            View.ApplyRequested += ApplySettings;
-            View.BackButtonRequested += GoBack;
+        }
+
+        // Connect the presenter to the current document controls.
+        private void OnEnable()
+        {
+            _view = GetComponent<SettingsView>();
+            var settings = _saves.CurrentSettings;
+            _view.SetVolumes(settings.MasterVolume, settings.MusicVolume, settings.EffectsVolume);
+            _view.ApplyRequested += ApplySettings;
+            _view.BackButtonRequested += _ui.GoBack;
         }
 
         // Persist all three levels together and keep the screen open on failure.
@@ -27,25 +38,25 @@ namespace DeadWater.Application.UI
             {
                 _saves.SaveSettings(new GameSettings
                 {
-                    MasterVolume = View.MasterVolume,
-                    MusicVolume = View.MusicVolume,
-                    EffectsVolume = View.EffectsVolume
+                    MasterVolume = _view.MasterVolume,
+                    MusicVolume = _view.MusicVolume,
+                    EffectsVolume = _view.EffectsVolume
                 });
             }
             catch (Exception error)
             {
-                _coordinator.ReportSettingsError(error);
+                _ui.ReportError(error, "Could not save settings.");
                 return;
             }
 
-            GoBack();
+            _ui.GoBack();
         }
 
         // Disconnect the settings controls when the screen closes.
-        protected override void RemoveListeners()
+        private void OnDisable()
         {
-            View.ApplyRequested -= ApplySettings;
-            View.BackButtonRequested -= GoBack;
+            _view.ApplyRequested -= ApplySettings;
+            _view.BackButtonRequested -= _ui.GoBack;
         }
     }
 }

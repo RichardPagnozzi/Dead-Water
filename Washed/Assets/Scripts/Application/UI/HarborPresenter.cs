@@ -1,37 +1,53 @@
 using DeadWater.Application.Persistence;
 using DeadWater.Gameplay.Expeditions;
 using DeadWater.Presentation.UI;
+using UnityEngine;
+using VContainer;
 
 namespace DeadWater.Application.UI
 {
-    public sealed class HarborPresenter : ScreenPresenter<HarborView>
+    [RequireComponent(typeof(HarborView))]
+    public sealed class HarborPresenter : MonoBehaviour
     {
-        private readonly SceneCoordinator _coordinator;
-        private readonly GameFlow _flow;
+        private HarborView _view;
+        private UIManager _ui;
+        private GameFlow _flow;
+        private ISaveService _saves;
 
-        // Display banked currency and connect the harbor destinations.
-        public HarborPresenter(HarborView view, IUIService navigation, SceneCoordinator coordinator, ISaveService saves, GameFlow flow) : base(view, navigation)
+        // Receive external services before the prefab is enabled.
+        [Inject]
+        public void InitializePresenter(UIManager ui, GameFlow flow, ISaveService saves)
         {
-            _coordinator = coordinator;
+            _ui = ui;
             _flow = flow;
-            View.SetBalance(saves.CurrentProfile?.Money ?? 0);
-            View.DepartRequested += StartExpedition;
-            View.LogRequested += coordinator.OpenVoyageLog;
-            View.MenuRequested += ReturnToMenu;
+            _saves = saves;
         }
 
+        // Connect the presenter to the current document controls.
+        private void OnEnable()
+        {
+            _view = GetComponent<HarborView>();
+            _view.SetBalance(_saves.CurrentProfile?.Money ?? 0);
+            _view.DepartRequested += StartExpedition;
+            _view.LogRequested += OpenVoyageLog;
+            _view.MenuRequested += ReturnToMenu;
+        }
+
+        // Open the lifetime totals above the harbor.
+        private void OpenVoyageLog() => _ui.Show("VoyageLog");
+
         // Use default selections until the harbor has map and loadout controls.
-        private void StartExpedition() => _coordinator.RunGameAction(() => _flow.StartExpeditionAsync(new ExpeditionSettings()));
+        private void StartExpedition() => _ui.RunGameAction(() => _flow.StartExpeditionAsync(new ExpeditionSettings()));
 
         // Keep the current profile in memory when returning to the menu.
-        private void ReturnToMenu() => _coordinator.RunGameAction(_flow.ReturnToMainMenuAsync);
+        private void ReturnToMenu() => _ui.RunGameAction(_flow.ReturnToMainMenuAsync);
 
         // Release all harbor button subscriptions.
-        protected override void RemoveListeners()
+        private void OnDisable()
         {
-            View.DepartRequested -= StartExpedition;
-            View.LogRequested -= _coordinator.OpenVoyageLog;
-            View.MenuRequested -= ReturnToMenu;
+            _view.DepartRequested -= StartExpedition;
+            _view.LogRequested -= OpenVoyageLog;
+            _view.MenuRequested -= ReturnToMenu;
         }
     }
 }

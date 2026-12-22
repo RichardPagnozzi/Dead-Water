@@ -1,22 +1,37 @@
 using DeadWater.Application.Persistence;
 using DeadWater.Presentation.UI;
+using UnityEngine;
+using VContainer;
 
 namespace DeadWater.Application.UI
 {
-    public sealed class VoyageLogPresenter : ScreenPresenter<VoyageLogView>
+    [RequireComponent(typeof(VoyageLogView))]
+    public sealed class VoyageLogPresenter : MonoBehaviour
     {
-        // Read a snapshot of lifetime totals without modifying the profile.
-        public VoyageLogPresenter(VoyageLogView view, IUIService navigation, ISaveService saves)
-            : base(view, navigation)
+        private VoyageLogView _view;
+        private UIManager _ui;
+        private ISaveService _saves;
+
+        // Receive external services before the prefab is enabled.
+        [Inject]
+        public void InitializePresenter(UIManager ui, ISaveService saves)
         {
-            var profile = saves.CurrentProfile;
+            _ui = ui;
+            _saves = saves;
+        }
+
+        // Connect the presenter to the current document controls.
+        private void OnEnable()
+        {
+            _view = GetComponent<VoyageLogView>();
+            var profile = _saves.CurrentProfile;
             var stats = profile?.Statistics;
-            View.SetStatistics(profile?.Experience ?? 0, stats?.EnemiesDefeated ?? 0,
+            _view.SetStatistics(profile?.Experience ?? 0, stats?.EnemiesDefeated ?? 0,
                 stats?.FishCaught ?? 0, stats?.HighestWave ?? 0);
-            View.BackRequestedByButton += GoBack;
+            _view.BackRequestedByButton += _ui.GoBack;
         }
 
         // Release the log's back button when leaving the screen.
-        protected override void RemoveListeners() => View.BackRequestedByButton -= GoBack;
+        private void OnDisable() => _view.BackRequestedByButton -= _ui.GoBack;
     }
 }

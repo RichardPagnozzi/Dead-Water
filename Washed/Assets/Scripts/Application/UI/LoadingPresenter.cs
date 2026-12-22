@@ -1,30 +1,37 @@
-using System;
 using DeadWater.Application.Scenes;
 using DeadWater.Core.Events;
 using DeadWater.Presentation.UI;
-using VContainer.Unity;
+using UnityEngine;
+using VContainer;
 
 namespace DeadWater.Application.UI
 {
-    public sealed class LoadingPresenter : ITickable, IDisposable
+    [RequireComponent(typeof(LoadingView))]
+    public sealed class LoadingPresenter : MonoBehaviour
     {
-        private readonly LoadingView _view;
-        private readonly ISceneService _scenes;
-        private readonly IEventManager _events;
+        private LoadingView _view;
+        private ISceneService _scenes;
+        private IEventManager _events;
 
-        // Observe scene transitions independently of the outgoing scene's presenters.
-        public LoadingPresenter(LoadingView view, ISceneService scenes, IEventManager events)
+        // Receive external services before the prefab is enabled.
+        [Inject]
+        public void InitializePresenter(ISceneService scenes, IEventManager events)
         {
-            _view = view;
             _scenes = scenes;
             _events = events;
-            events.AddListener<SceneLoadStarted>(ShowLoadingOverlay);
-            events.AddListener<SceneLoadCompleted>(FinishLoading);
-            events.AddListener<SceneLoadFailed>(CancelLoading);
+        }
+
+        // Connect the presenter to the current document controls.
+        private void OnEnable()
+        {
+            _view = GetComponent<LoadingView>();
+            _events.AddListener<SceneLoadStarted>(ShowLoadingOverlay);
+            _events.AddListener<SceneLoadCompleted>(FinishLoading);
+            _events.AddListener<SceneLoadFailed>(CancelLoading);
         }
 
         // Update progress only during an active scene transition.
-        void ITickable.Tick()
+        private void Update()
         {
             if (_scenes.IsLoading)
             {
@@ -45,7 +52,7 @@ namespace DeadWater.Application.UI
         private void CancelLoading(SceneLoadFailed message) => _view.HideOverlay();
 
         // Release the application-level transition listeners at shutdown.
-        public void Dispose()
+        private void OnDisable()
         {
             _events.RemoveListener<SceneLoadStarted>(ShowLoadingOverlay);
             _events.RemoveListener<SceneLoadCompleted>(FinishLoading);

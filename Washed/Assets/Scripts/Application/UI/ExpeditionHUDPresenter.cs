@@ -1,32 +1,40 @@
 using DeadWater.Gameplay.Expeditions;
 using DeadWater.Presentation.UI;
+using UnityEngine;
+using VContainer;
 
 namespace DeadWater.Application.UI
 {
-    public sealed class ExpeditionHUDPresenter : ScreenPresenter<ExpeditionHUDView>
+    [RequireComponent(typeof(ExpeditionHUDView))]
+    public sealed class ExpeditionHUDPresenter : MonoBehaviour
     {
-        private readonly SceneCoordinator _coordinator;
-        private readonly GameFlow _flow;
-        public override bool BlocksGameplayInput => false;
+        private ExpeditionHUDView _view;
+        private UIManager _ui;
+        private GameFlow _flow;
 
-        // Connect the expedition HUD to the return prompt.
-        public ExpeditionHUDPresenter(ExpeditionHUDView view, IUIService navigation, SceneCoordinator coordinator,
-            GameFlow flow)
-            : base(view, navigation)
+        // Receive external services before the prefab is enabled.
+        [Inject]
+        public void InitializePresenter(UIManager ui, GameFlow flow)
         {
-            _coordinator = coordinator;
+            _ui = ui;
             _flow = flow;
-            View.ReturnRequested += ConfirmReturnToHarbor;
+        }
+
+        // Connect the presenter to the current document controls.
+        private void OnEnable()
+        {
+            _view = GetComponent<ExpeditionHUDView>();
+            _view.ReturnRequested += ConfirmReturnToHarbor;
         }
 
         // Leave the expedition only after the player confirms the destination.
         private void ConfirmReturnToHarbor()
         {
-            _coordinator.OpenConfirmation("Extract and return to harbor?", "Extract",
-                () => _coordinator.RunGameAction(() => _flow.EndExpeditionAsync(ExpeditionOutcome.Extracted)));
+            ConfirmationPresenter.ShowConfirmation(_ui, "Extract and return to harbor?", "Extract",
+                () => _ui.RunGameAction(() => _flow.EndExpeditionAsync(ExpeditionOutcome.Extracted)));
         }
 
         // Disconnect the HUD before the next scene opens.
-        protected override void RemoveListeners() => View.ReturnRequested -= ConfirmReturnToHarbor;
+        private void OnDisable() => _view.ReturnRequested -= ConfirmReturnToHarbor;
     }
 }

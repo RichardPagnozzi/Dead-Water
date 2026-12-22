@@ -21,6 +21,6 @@ namespace DeadWater.Application.Scenes
         }
 
         // Display the Expedition interface when the scene scope is built.
-        protected override void OpenInitialScreen(SceneCoordinator coordinator) => coordinator.OpenExpeditionHUD();
+        protected override void OpenInitialScreen(UIManager ui) => ui.Show("ExpeditionHUD", isHud: true);
     }
 }

@@ -21,6 +21,6 @@ namespace DeadWater.Application.Scenes
         }
 
         // Leave the sandbox clear for testing directly in the scene.
-        protected override void OpenInitialScreen(SceneCoordinator coordinator) { }
+        protected override void OpenInitialScreen(UIManager ui) { }
     }
 }

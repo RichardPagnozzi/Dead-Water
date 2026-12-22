@@ -3,7 +3,6 @@ using DeadWater.Application.Audio;
 using DeadWater.Application.Input;
 using DeadWater.Application.Persistence;
 using DeadWater.Application.UI;
-using DeadWater.Presentation.UI;
 using VContainer;
 using VContainer.Unity;
 
@@ -14,8 +13,7 @@ namespace DeadWater.Application.Scenes
         // Keep navigation and input subscriptions scoped to the current scene.
         protected override void Configure(IContainerBuilder builder)
         {
-            builder.Register<UIService>(Lifetime.Scoped).As<IUIService>();
-            builder.Register<SceneCoordinator>(Lifetime.Scoped);
+            builder.Register<UIManager>(Lifetime.Scoped).WithParameter(transform);
             builder.Register<GameplayInput>(Lifetime.Scoped);
             builder.RegisterBuildCallback(InitializeSceneServices);
         }
@@ -24,12 +22,12 @@ namespace DeadWater.Application.Scenes
         private void InitializeSceneServices(IObjectResolver resolver)
         {
             resolver.Resolve<AudioService>().UseSceneSettings(resolver.Resolve<ISaveService>());
-            OpenInitialScreen(resolver.Resolve<SceneCoordinator>());
+            OpenInitialScreen(resolver.Resolve<UIManager>());
             resolver.Resolve<GameplayInput>();
         }
 
         // Let each scene choose its own starting screen even when launched directly.
-        protected abstract void OpenInitialScreen(SceneCoordinator coordinator);
+        protected abstract void OpenInitialScreen(UIManager ui);
 
         // Attach directly opened scenes and runtime transitions to the same persistent root.
         protected override LifetimeScope FindParent()

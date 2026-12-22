@@ -1,28 +1,51 @@
 using System;
 using DeadWater.Application.Persistence;
 using DeadWater.Presentation.UI;
+using UnityEngine;
+using VContainer;
 
 namespace DeadWater.Application.UI
 {
-    public sealed class MainMenuPresenter : ScreenPresenter<MainMenuView>
+    [RequireComponent(typeof(MainMenuView))]
+    public sealed class MainMenuPresenter : MonoBehaviour
     {
-        private readonly SceneCoordinator _coordinator;
-        private readonly ISaveService _saves;
-        private readonly GameFlow _flow;
+        private MainMenuView _view;
+        private UIManager _ui;
+        private GameFlow _flow;
+        private ISaveService _saves;
 
-        // Connect the four menu actions and reflect save availability.
-        public MainMenuPresenter(MainMenuView view, IUIService navigation, SceneCoordinator coordinator,
-            ISaveService saves, GameFlow flow)
-            : base(view, navigation)
+        // Receive external services before the prefab is enabled.
+        [Inject]
+        public void InitializePresenter(UIManager ui, GameFlow flow, ISaveService saves)
         {
-            _coordinator = coordinator;
-            _saves = saves;
+            _ui = ui;
             _flow = flow;
-            View.SetContinueAvailable(HasProfile());
-            View.NewGameRequested += RequestNewGame;
-            View.ContinueGameRequested += ContinueGame;
-            View.SettingsRequested += _coordinator.OpenSettings;
-            View.CollectionRequested += OpenCollection;
+            _saves = saves;
+        }
+
+        // Connect the presenter to the current document controls.
+        private void OnEnable()
+        {
+            _view = GetComponent<MainMenuView>();
+            _view.SetContinueAvailable(HasProfile());
+            _view.NewGameRequested += RequestNewGame;
+            _view.ContinueGameRequested += ContinueGame;
+            _view.SettingsRequested += OpenSettings;
+            _view.CollectionRequested += OpenCollection;
+        }
+
+        // Check that preferences are readable before opening their editor.
+        private void OpenSettings()
+        {
+            try
+            {
+                _ = _saves.CurrentSettings;
+                _ui.Show("Settings");
+            }
+            catch (Exception error)
+            {
+                _ui.ReportError(error, "Could not load settings.");
+            }
         }
 
         // Include recoverable backups when deciding whether progress exists.
@@ -33,16 +56,16 @@ namespace DeadWater.Application.UI
         {
             if (HasProfile())
             {
-                _coordinator.OpenConfirmation("Replace your save? All progress and lifetime stats will reset.",
-                    "Replace save", () => _coordinator.RunGameAction(_flow.RestartGameAsync));
+                ConfirmationPresenter.ShowConfirmation(_ui, "Replace your save? All progress and lifetime stats will reset.",
+                    "Replace save", () => _ui.RunGameAction(_flow.RestartGameAsync));
                 return;
             }
 
-            _coordinator.RunGameAction(_flow.StartNewGameAsync);
+            _ui.RunGameAction(_flow.StartNewGameAsync);
         }
 
         // Resume the existing profile in the harbor.
-        private void ContinueGame() => _coordinator.RunGameAction(_flow.ContinueGameAsync);
+        private void ContinueGame() => _ui.RunGameAction(_flow.ContinueGameAsync);
 
         // Read stored cargo without starting a new game.
         private void OpenCollection()
@@ -54,21 +77,21 @@ namespace DeadWater.Application.UI
                     _saves.LoadProfile();
                 }
 
-                _coordinator.OpenCollection();
+                _ui.Show("Collection");
             }
             catch (Exception error)
             {
-                _coordinator.ReportProfileError(error);
+                _ui.ReportError(error, "Cannot open your profile.");
             }
         }
 
         // Stop accepting menu actions after leaving the scene.
-        protected override void RemoveListeners()
+        private void OnDisable()
         {
-            View.NewGameRequested -= RequestNewGame;
-            View.ContinueGameRequested -= ContinueGame;
-            View.SettingsRequested -= _coordinator.OpenSettings;
-            View.CollectionRequested -= OpenCollection;
+            _view.NewGameRequested -= RequestNewGame;
+            _view.ContinueGameRequested -= ContinueGame;
+            _view.SettingsRequested -= OpenSettings;
+            _view.CollectionRequested -= OpenCollection;
         }
     }
 }
